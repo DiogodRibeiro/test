@@ -1,0 +1,96 @@
+table 'Absenteísmo afast 180 dias'
+	lineageTag: 1629ce5d-912a-44ed-8c2c-be1b0a63232e
+
+	column Nome
+		dataType: string
+		lineageTag: dcf9d69d-296c-4035-aaed-33941b4736f1
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motivo
+		dataType: string
+		lineageTag: 96816779-10f4-4482-8ea8-30b8ef40a857
+		summarizeBy: none
+		sourceColumn: Motivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área
+		dataType: string
+		lineageTag: 068263ef-0fe0-47b1-8a60-efd7c33cd63e
+		summarizeBy: none
+		sourceColumn: Área
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Horas afastamento mês'
+		dataType: double
+		lineageTag: a575fd66-1023-4e75-865e-f2c57138fec2
+		summarizeBy: sum
+		sourceColumn: Horas afastamento mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column %
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 730d0b83-c61b-4d68-8519-2f8bdcd81d1d
+		summarizeBy: sum
+		sourceColumn: %
+
+		annotation SummarizationSetBy = Automatic
+
+	column Competência
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: a3d53810-e3fb-4066-b378-8aa78e26f940
+		summarizeBy: none
+		sourceColumn: Competência
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano = RIGHT('Absenteísmo afast 180 dias'[Competência], 4)
+		lineageTag: f754ac2f-6940-4a4a-8741-467bf61183b3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES = FORMAT('Absenteísmo afast 180 dias'[Competência],"MMMM")
+		lineageTag: 006853dd-231e-4f51-8037-c3ba017ed1db
+		summarizeBy: none
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORDEM MES' = MONTH('Absenteísmo afast 180 dias'[Competência])
+		formatString: 0
+		lineageTag: 3da1b0f8-d36b-431f-8b6c-8d6bf39ed717
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Absenteísmo afast 180 dias' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\G0272677\Verallia\FS_JACUTINGA - RH\Indicadores\2025\Dashbord RH\Banco_de_Dados_Power_BI_RH.xlsx"), null, true),
+				    #"Absenteísmo afast 180 dias_Sheet" = Fonte{[Item="Absenteísmo afast 180 dias",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Absenteísmo afast 180 dias_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Nome", type text}, {"Motivo", type text}, {"Área", type text}, {"Horas afastamento mês", type number}, {"%", type number}, {"Competência", type date}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Linhas em Branco Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

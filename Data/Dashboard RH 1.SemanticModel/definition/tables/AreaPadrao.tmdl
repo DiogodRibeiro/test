@@ -1,0 +1,123 @@
+table AreaPadrao
+	lineageTag: bddeb67d-ff4f-4e7b-b672-1a92a6e915d2
+
+	measure ProjeçãoHorasExtras = ```
+			CALCULATE(
+			    COUNTROWS(TabelaBancodeHorasPorFuncionario),
+			    TabelaBancodeHorasPorFuncionario[SomaBancodeHoras]> 32
+			)
+			
+			```
+		formatString: 0
+		lineageTag: fc7c6f57-e544-403e-846d-74e403335e7a
+
+	measure SomaHorasAcima32 =
+			
+			SUMX(
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[SaldoHoras] > 32
+			    ),
+			    'TabelaBancodeHorasporFuncionário'[SaldoHoras] - 32
+			)
+		lineageTag: c048fa1b-499e-43d9-88e2-86461b73ab53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Acima de 25 h' = ```
+			
+			CALCULATE(
+			    COUNTROWS('TabelaBancodeHorasporFuncionário'),
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[Faixa] ="Farol Vermelho"
+			    )
+			)
+			 
+			```
+		formatString: 0
+		lineageTag: 9863a928-2d5a-401d-b6d1-acf3b3583be0
+
+	measure 'Abaixo de 25 h' = ```
+			
+			CALCULATE(
+			    COUNTROWS('TabelaBancodeHorasporFuncionário'),
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[Faixa] ="Farol Amarelo"
+			    )
+			)
+			 
+			```
+		formatString: 0
+		lineageTag: ecc5e82a-5c62-4ca7-8328-8841fee369cd
+
+	measure 'Abaixo de 10 h' = ```
+			
+			CALCULATE(
+			    COUNTROWS('TabelaBancodeHorasporFuncionário'),
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[Faixa] ="Farol Verde"
+			    )
+			)
+			 
+			```
+		formatString: 0
+		lineageTag: a41c048d-acc7-4c46-8c33-948277a319ca
+
+	column Área
+		lineageTag: 3ede79c7-a637-44f4-84c0-59a296dc0e0e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Área]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Área Padrão'
+		lineageTag: 26dc19b1-2221-4aaf-8251-efa5282a8377
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Área Padrão]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forno
+		lineageTag: 13374f36-e435-4b8a-832c-918878d361f4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Forno]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AreaPadrao = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Área", STRING,
+				    "Área Padrão", STRING,
+				    "Forno", STRING,
+				    {
+				        {"AREA FRIA - FORNO 1", "AREA FRIA - FORNO 1", "1"},
+				        {"Area Fria Forno 2", "AREA FRIA - FORNO 2", "2"},
+				        {"ARMAZEM", "ARMAZEM", "1&2"},
+				        {"COMPOSIÇÃO FUSÃO", "COMPOSIÇÃO FUSÃO", "1&2"},
+				        {"DEPTO ADM", "DEPTO ADM", "1&2"},
+				        {"DEPTO RH", "DEPTO RH", "1&2"},
+				        {"DPTO HIG/SEG/ME", "DPTO HIG/SEG/ME", "1&2"},
+				        {"Forno APU 1", "FORNO APU 1", "1"},
+				        {"Forno APU 2", "FORNO APU 2", "2"},
+				        {"LABORATORIO", "LABORATORIO", "1&2"},
+				        {"MANUTENCAO AREA FRIA", "MANUTENCAO AREA FRIA", "1&2"},
+				        {"MANUTENÇÃO GERAL", "MANUTENÇÃO GERAL", "1&2"},
+				        {"MANUTENÇÃO MOLDES", "MANUTENÇÃO MOLDES", "1&2"},
+				        {"MAQUINA IS - FORNO 1", "MAQUINA IS - FORNO 1", "1"},
+				        {"Maquina IS Forno 2", "MAQUINA IS - FORNO 2", "2"},
+				        {"PROJETO CO2", "PROJETO CO2", "1&2"},
+				        {"QUALIDADE", "QUALIDADE", "1&2"}
+				    }
+				)
+
+	annotation PBI_Id = 051c39830a8a493eb176d3606c7de6f3
+

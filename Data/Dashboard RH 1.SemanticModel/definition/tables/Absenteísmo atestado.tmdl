@@ -1,0 +1,96 @@
+table 'Absenteísmo atestado'
+	lineageTag: a39db0ab-83a6-468d-9306-d5732142d4fb
+
+	column Casos/queixas:
+		dataType: string
+		lineageTag: 8b353e94-0d1d-4cd8-9aea-af7209bd0017
+		summarizeBy: none
+		sourceColumn: Casos/queixas:
+
+		annotation SummarizationSetBy = Automatic
+
+	column Setor
+		dataType: string
+		lineageTag: 81712298-da92-423e-a884-f65090d07bee
+		summarizeBy: none
+		sourceColumn: Setor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade dias'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5180604c-732f-4fab-8a17-3c0d19caffb4
+		summarizeBy: sum
+		sourceColumn: Quantidade dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% dias'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3341bb69-cd37-4d16-bdcf-bf8d141e8703
+		summarizeBy: sum
+		sourceColumn: % dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código folha'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae89e48-574e-4eef-b595-ddc5c86ab522
+		summarizeBy: sum
+		sourceColumn: Código folha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Competência
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: ca06429d-0596-4802-99ad-f747735c549c
+		summarizeBy: none
+		sourceColumn: Competência
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano = RIGHT('Absenteísmo atestado'[Competência], 4)
+		lineageTag: eaeeb7e6-7181-4821-8758-f4531ce1a05f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES = FORMAT('Absenteísmo atestado'[Competência],"MMMM")
+		lineageTag: 287af123-7e0f-48b5-98e1-81d3f644e03e
+		summarizeBy: none
+		sortByColumn: 'ORDEM MES'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORDEM MES' = MONTH('Absenteísmo atestado'[Competência])
+		formatString: 0
+		lineageTag: dcff6d5e-12cb-442a-8655-b6fa6a8ffc70
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Absenteísmo atestado' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\G0272677\Verallia\FS_JACUTINGA - RH\Indicadores\2025\Dashbord RH\Banco_de_Dados_Power_BI_RH.xlsx"), null, true),
+				    #"Absenteísmo atestado_Sheet" = Fonte{[Item="Absenteísmo atestado",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Absenteísmo atestado_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Casos/queixas:", type text}, {"Setor", type text}, {"Quantidade dias", Int64.Type}, {"taxa gravidade", Percentage.Type}, {"Código folha", Int64.Type}, {"Competência", type date}, {"Column7", type any}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Column7"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"taxa gravidade", "% dias"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

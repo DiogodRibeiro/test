@@ -1,0 +1,225 @@
+relationship 52d06275-d18a-f2b7-5069-d9ef08953635
+	fromColumn: 'Horas Extras Pagas'.'Nome Mês'
+	toColumn: TabelaMesesOrdem.Mês
+
+relationship 8e05ee10-1ad5-40b6-8f2a-b1a8788d7cd3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: HeadCount.'Data de Nascimento '
+	toColumn: LocalDateTable_e6ec464b-85aa-4871-bd79-582b89242993.Date
+
+relationship 7337a345-c78b-4b29-aa05-eba5adb82be3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: HeadCount.'Data da Admissão '
+	toColumn: LocalDateTable_25e7f8bf-c821-4934-9921-fd3880447bd0.Date
+
+relationship AutoDetected_21ad5380-6779-49b1-b4e0-fea38a44a0d1
+	fromColumn: Treinamentos.Nome
+	toColumn: HeadCount.'Nome                                                         '
+
+relationship 44642c43-0b2f-4ff9-bee6-126997023c78
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Treinamentos.'Data de Início'
+	toColumn: LocalDateTable_dfc747c1-c531-4f62-a8df-6dce2328a68c.Date
+
+relationship 520e1a6c-0302-446b-b733-622ec48b7aa7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PCD.'Data de Admissão'
+	toColumn: LocalDateTable_83a62006-4746-4b68-a22b-155f19326f17.Date
+
+relationship AutoDetected_00e59e4d-28a9-4f60-aa5c-68ca2a51f4b1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: PCD.Matrícula
+	toColumn: HeadCount.'Matrícula '
+
+relationship fffd4d86-7e56-4ea0-b082-02902714adfe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TabelaDatas.Date
+	toColumn: LocalDateTable_94b9ba57-87b9-47ca-ac9e-a57dcf3a7781.Date
+
+relationship 713fca59-0491-49fa-98ca-1c6cf975c371
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TabelaDatasGestao.Data
+	toColumn: LocalDateTable_1356127e-2953-4edb-8858-3a09317c910f.Date
+
+relationship f6c97d66-95a1-c1b0-0414-96c5cf76c54f
+	fromColumn: 'Banco de Horas'.'Data Gestão'
+	toColumn: TabelaDatasGestao.Data
+
+relationship a9b57e45-628f-caa8-729a-a5c105b2f95e
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Horas Extras Pagas'.ANOMES
+	toColumn: 'Banco de Horas'.ANOMES
+
+relationship 9d218720-1605-55f2-efe9-48b383f765f0
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Horas Extras Pagas'.AreaPadrão
+	toColumn: 'Banco de Horas'.'Area Padrão'
+
+relationship d808a0e3-b5a1-58ca-0ec1-4a0f7f11b69c
+	fromColumn: 'Banco de Horas'.'Area Padrão'
+	toColumn: 'OrdemAreaPadraoBH.'.'Banco de Horas_Area Padrão'
+
+relationship 57045b21-fecd-9b87-36ee-611e44abfe17
+	isActive: false
+	fromColumn: 'Horas Extras Pagas'.AreaPadrão
+	toColumn: 'OrdemAreaPadraoBH.'.'Banco de Horas_Area Padrão'
+
+relationship AutoDetected_6795302d-e90b-4dee-93b2-65603a11eca7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Chefia Atualizada'.'Nome                                                         '
+	toColumn: HeadCount.'Nome                                                         '
+
+relationship a0daa2e3-e17a-4d7d-9c97-c57df0154e2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TabelaFaltasResumida.Atributo
+	toColumn: LocalDateTable_5de3d0e3-591b-4474-abdf-17f4a10c74a3.Date
+
+relationship f2597937-c899-e8dd-4775-568795d7310d
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Horas Extras Pagas'.Matrícula
+	toColumn: 'Banco de Horas'.'MATR EMPR'
+
+relationship b0521594-bd3b-5966-cb28-c6cd8adb1791
+	isActive: false
+	fromColumn: 'Horas Extras Pagas'.Matrícula
+	toColumn: HeadCount.'Matrícula '
+
+relationship e0524d42-c109-25c7-481e-b0d979b8a9be
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Horas Extras Pagas'.Nome
+	toColumn: 'Banco de Horas'.'NOME EMPPR'
+
+relationship AutoDetected_2e14ec92-6edc-4cee-a2a1-99ead3f15fba
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: PCD.Matrícula
+	toColumn: 'Chefia Atualizada'.MATRÍCULA
+
+relationship 5a90200e-e05c-1623-47f9-7b91713663ee
+	fromColumn: 'Banco de Horas'.'MATR EMPR'
+	toColumn: 'Chefia Atualizada'.MATRÍCULA
+
+relationship 21b2dfea-3dd3-f61c-fe75-e5707e09177c
+	fromColumn: 'Horas Extras Pagas'.Matrícula
+	toColumn: 'Chefia Atualizada'.MATRÍCULA
+
+relationship da9a823b-22e6-4b1b-8b3d-27ede01812de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TabelaBancodeHorasPorFuncionario.'Data Gestão'
+	toColumn: LocalDateTable_6584136d-b340-4bf8-99d9-bfeda200889f.Date
+
+relationship c92e8ae8-816f-4f4c-7b30-b77b5779fb3d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: TabelaHorasExtrasPorFuncionario.Matrícula
+	toColumn: 'Banco de Horas'.'MATR EMPR'
+
+relationship d3f9bd32-d754-49d0-8fa6-c4a97dcdde6d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TabelaHorasExtrasPorFuncionario.Mês
+	toColumn: LocalDateTable_bc80a827-9e30-4965-b3b3-04f518290fa0.Date
+
+relationship a2b8308c-dd1e-4061-a0db-d82ed2ce2669
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Horas Extras Pagas'.Mês
+	toColumn: LocalDateTable_bc841389-414d-43e9-8781-dc6f46c4eb48.Date
+
+relationship aa052823-fbbe-d171-5291-00b49165b081
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: TabelaHorasExtrasPorFuncionario.Matrícula
+	toColumn: 'Horas Extras Pagas'.Matrícula
+
+relationship e04f138a-e8e8-4fe9-a365-abda2433c03d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: '% Turn Over'.Mês
+	toColumn: LocalDateTable_93c6cba4-cb14-4256-b0d2-15d74d19ef0a.Date
+
+relationship 0edc1ccf-df92-484d-af0a-b8ce5bc6e478
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Divergências Ponto_Atualizado'.'PERIODO - DTINI'
+	toColumn: LocalDateTable_c7336c2f-33c0-43aa-9f3d-34dc3d339b67.Date
+
+relationship 1265c0c7-ffa4-457a-bff6-193dace6b44d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Divergências Ponto_Atualizado'.'PERIODO - DTFIM'
+	toColumn: LocalDateTable_c8bee653-f1ab-4c38-9adb-5fee27b53c46.Date
+
+relationship 1aef2bb8-9191-44e5-9cf4-ef44044b1ce3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Divergências Ponto_Atualizado'.'DATA DA OCORRÊNCIA'
+	toColumn: LocalDateTable_79e84c70-328f-4657-9a09-c87d1d31cbd1.Date
+
+relationship ac2304b4-fc66-4d9a-9d80-7e7dceb7bf62
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Divergências Ponto_Atualizado'.COMPETÊNCIA
+	toColumn: LocalDateTable_0d55c03d-b6fd-48a5-aa9f-a390f970c078.Date
+
+relationship AutoDetected_2a158032-0f71-44ba-bbe7-cf00e5d45fb2
+	fromColumn: 'Divergências Ponto_Atualizado'.CPF
+	toColumn: HeadCount.'CPF         '
+
+relationship eba18eed-579e-4f89-abcc-ac033bca9c97
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Porcentual Absenteísmo'.Mês
+	toColumn: LocalDateTable_9366342f-4faa-4958-9911-8a87700f97c5.Date
+
+relationship 274db3ad-ee1f-4e38-adfb-9553b2d4b639
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'BI POR MêS HORA EXTRA PAGA'.Data
+	toColumn: LocalDateTable_1e6785c4-1d89-4d73-ae9a-6b9823913884.Date
+
+relationship 61f1a969-1fff-7072-51a4-46575b97363d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Absenteísmo atestado'.Competência
+	toColumn: 'Porcentual Absenteísmo'.Mês
+
+relationship 1c371eea-b866-e43c-660c-48a84b9f76f9
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Absenteísmo afast 180 dias'.Competência
+	toColumn: 'Absenteísmo atestado'.Competência
+
+relationship b40af46f-4963-3b5d-471c-04f2939dc987
+	fromColumn: '% Turn Over'.'Nome Mês'
+	toColumn: TabelaMesesOrdem.Mês
+
+relationship cde9cd3e-753a-30fe-8076-3ee8fd1dfc43
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Banco de Horas'.'MATR EMPR'
+	toColumn: TabelaBancodeHorasporFuncionário.'MATR EMPR'
+
+relationship ccc22dc6-199f-f859-f30a-255d8c72b3de
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Chefia Atualizada'.Área
+	toColumn: Chefia&Area.Área
+
+relationship cfa7cff7-5e67-f74c-b28d-43f2aecf6896
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Chefia Atualizada'.'Chefia Imediata'
+	toColumn: Chefia&Area.Chefia
+
+relationship 79808fe2-0a67-df58-223b-99ab614cc426
+	fromColumn: 'Banco de Horas'.TesteArea
+	toColumn: TabelaBancodeHorasporArea.Área
+
+relationship e284f5de-1a3e-f75f-9f0f-bc064f76458a
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Horas Extras Pagas'.ANOMES
+	toColumn: 'BI POR MêS HORA EXTRA PAGA'.ANOMES
+

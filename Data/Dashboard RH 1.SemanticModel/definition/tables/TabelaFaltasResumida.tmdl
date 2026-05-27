@@ -1,0 +1,69 @@
+table TabelaFaltasResumida
+	lineageTag: 5978192c-9bec-4cd7-9e43-5de6b3658c98
+
+	column Atributo
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7d411c72-de77-448e-89b9-ecb2991ccb09
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Base Absenteísmo[Atributo]
+
+		variation Variation
+			isDefault
+			relationship: a0daa2e3-e17a-4d7d-9c97-c57df0154e2c
+			defaultHierarchy: LocalDateTable_5de3d0e3-591b-4474-abdf-17f4a10c74a3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Descrição
+		lineageTag: 32b18580-ab0f-48f1-8d39-20b229aa6d35
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Base Absenteísmo[Descrição]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número de Faltas'
+		formatString: 0
+		lineageTag: cbcec94d-44e9-451a-91d2-e2cf277d9ea9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Número de Faltas]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forno
+		lineageTag: 8e200c24-d1af-40f2-8be8-c43cceed920d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Base Absenteísmo[Forno]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MêsAno = FORMAT(TabelaFaltasResumida[Atributo], "MMM/yyyy")
+		lineageTag: 20e20c54-b5e5-4be7-9a6f-2b28ff45c3f3
+		summarizeBy: none
+		sortByColumn: Atributo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaFaltasResumida = calculated
+		mode: import
+		source =
+				
+				SUMMARIZE(
+				    FILTER(
+				        'Base Absenteísmo',
+				        VALUE('Base Absenteísmo'[Valor]) > 0
+				    ),
+				    'Base Absenteísmo'[Atributo],
+				    'Base Absenteísmo'[Descrição],
+				    'Base Absenteísmo'[Forno],
+				    "Número de Faltas", COUNT('Base Absenteísmo'[Valor])
+				)
+
+	annotation PBI_Id = d3955c255e0e4c4b9415ad74fe9801be
+

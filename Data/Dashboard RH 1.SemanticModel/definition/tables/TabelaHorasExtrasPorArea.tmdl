@@ -1,0 +1,45 @@
+table TabelaHorasExtrasPorArea
+	lineageTag: 7365d962-ad00-4364-98fc-e08139fb9507
+
+	column AreaPadrão
+		lineageTag: 1c0ed3d2-5a3a-43cd-9041-8537d15e730a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Horas Extras Pagas[AreaPadrão]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Horas Extras Pagas'
+		lineageTag: d376fa5b-9844-414d-915d-45081fe9fa23
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Horas Extras Pagas]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition TabelaHorasExtrasPorArea = calculated
+		mode: import
+		source = ```
+				
+				VAR MesAnterior = 
+				    VAR UltimoAnoMes = MAX('Banco de Horas'[ANOMES])
+				    VAR UltimoMes = MOD(UltimoAnoMes, 100)
+				    VAR UltimoAno = DIVIDE(UltimoAnoMes - UltimoMes, 100)
+				    RETURN IF(UltimoMes = 1, (UltimoAno - 1) * 100 + 12, UltimoAno * 100 + (UltimoMes - 1))
+				RETURN
+				SUMMARIZE(
+				    'Horas Extras Pagas',
+				    'Horas Extras Pagas'[AreaPadrão],
+				    "Horas Extras Pagas", 
+				    CALCULATE(
+				        SUM('Horas Extras Pagas'[Mês - Hora]),
+				        'Horas Extras Pagas'[ANOMES] = MesAnterior,
+				        'Horas Extras Pagas'[Processo] = "MENSAL"
+				    )
+				)
+				```
+
+	annotation PBI_Id = 19c7f366f46f4441a6e533bce239015a
+

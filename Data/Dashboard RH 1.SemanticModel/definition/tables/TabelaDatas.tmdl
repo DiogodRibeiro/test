@@ -1,0 +1,26 @@
+table TabelaDatas
+	lineageTag: 4b9dfa1e-5c71-4458-9d5b-a78021edcb26
+
+	column Date
+		formatString: Short Date
+		lineageTag: 69580922-1015-444e-b1aa-6cfd88e88098
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: fffd4d86-7e56-4ea0-b082-02902714adfe
+			defaultHierarchy: LocalDateTable_94b9ba57-87b9-47ca-ac9e-a57dcf3a7781.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaDatas = calculated
+		mode: import
+		source = ```
+				CALENDAR(MIN('Banco de Horas'[Data Gestão]), MAX('Banco de Horas'[Data Gestão]))
+				
+				```
+
+	annotation PBI_Id = 713a2ff39dc24a3a9c9e55cb879b288c
+

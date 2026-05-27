@@ -1,0 +1,49 @@
+table TabelaBancodeHorasPorFuncionario
+	lineageTag: 92454746-711e-4b2c-b7e3-0c10860b9dec
+
+	column 'NOME EMPPR'
+		lineageTag: 8f7c0a06-a192-4d9f-9e51-a718bd71bfcb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Banco de Horas[NOME EMPPR]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Gestão'
+		formatString: General Date
+		lineageTag: 65826554-87dc-4c8b-b79d-5faecc34d4e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Banco de Horas[Data Gestão]
+
+		variation Variation
+			isDefault
+			relationship: da9a823b-22e6-4b1b-8b3d-27ede01812de
+			defaultHierarchy: LocalDateTable_6584136d-b340-4bf8-99d9-bfeda200889f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SomaBancodeHoras
+		lineageTag: 1e82146f-4424-44e4-9967-bc6ddcc3ba29
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SomaBancodeHoras]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition TabelaBancodeHorasPorFuncionario = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				   'Banco de Horas', 
+				   'Banco de Horas'[NOME EMPPR], 
+				   'Banco de Horas'[Data Gestão],
+				    "SomaBancodeHoras", SUM('Banco de Horas'[QUANTIDADE])
+				)
+				```
+
+	annotation PBI_Id = 0ca0cc16effc4167abfd5e698775f166
+

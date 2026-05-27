@@ -1,0 +1,67 @@
+table Chefia&Area
+	lineageTag: 85a13102-1d4b-49db-bda9-3b46d34d55fc
+
+	column Área
+		lineageTag: fd0ee6a6-e204-498e-b8de-133c590fd4f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Área]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Turno
+		lineageTag: 12e458ee-0704-4a9c-b169-69799909d058
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Turno]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chefia
+		lineageTag: b63a9cc9-948d-4458-b139-1b1bcdabb326
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Chefia]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Chefia&Area = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Área", STRING,
+				    "Turno", STRING,
+				    "Chefia", STRING,
+				    {
+				        {"Manutenção - Moldes", "Todos", "ROGERIO DAVID PEREIRA"},
+				        {"Manutenção - MIS", "Todos", "GUILHERME TADEU DOS SANTOS"},
+				        {"Manutenção - MAF", "Todos", "EDSON JOSE MEDEIROS DE ARAUJO"},
+				        {"Manutenção - Geral", "Todos", "EDUARDO MUCCIOLO"},
+				        {"Manutenção - Elétrica", "Todos", "MANOEL FERREIRA NETO"},
+				        {"Área Quente - Forno 1", "1", "GAMALIEL DIAS BRITO"},
+				        {"Área Quente - Forno 1", "2", "VAGNER LUIZ ELIDIO"},
+				        {"Área Quente - Forno 1", "3", "RICARDO INACIO"},
+				        {"Logística", "Todos", "SALATIEL SILVA QUIRINO"},
+				        {"Fusão", "Todos", "LUIZ HENRIQUE BONADIO"},
+				        {"Adm. (RH, VIM, EHS, Almox, Trainee, Cont., Fiscal, Compras)", "Compras", "ANDREA LETICIA CAMPOS DA SILVA"},
+				        {"Adm. (RH, VIM, EHS, Almox, Trainee, Cont., Fiscal, Compras)", "RH", "DEBORA MOITINHO MEIRA LEITE"},
+				        {"Adm. (RH, VIM, EHS, Almox, Trainee, Cont., Fiscal, Compras)", "Compras", "GIOVANA ADELAIDE DE LIMA PEREIRA"},
+				        {"Adm. (RH, VIM, EHS, Almox, Trainee, Cont., Fiscal, Compras)", "ADM", "IVAIR GERVASIO JORDAO"},
+				        {"Adm. (RH, VIM, EHS, Almox, Trainee, Cont., Fiscal, Compras)", "EHS", "JOSE GABRIEL TREVISAN IENO"},
+				        {"Adm. (RH, VIM, EHS, Almox, Trainee, Cont., Fiscal, Compras)", "VIM", "ROBERTA LOPES FRAGA"},
+				        {"Área Quente - Forno 2", "1", "CAYO CESAR ANDRE SALES"},
+				        {"Área Quente - Forno 2", "2", "THIAGO PEDRO DA SILVA"},
+				        {"Área Quente - Forno 2", "3", "EDSON VICENTE DE LIMA"},
+				        {"Área Fria - Forno 1", "1", "GAMALIEL DIAS BRITO"},
+				        {"Área Fria - Forno 1", "2", "VAGNER LUIZ ELIDIO"},
+				        {"Área Fria - Forno 1", "3", "RICARDO INACIO"},
+				        {"Área Fria - Forno 2", "1", "CAYO CESAR ANDRE SALES"},
+				        {"Área Fria - Forno 2", "2", "THIAGO PEDRO DA SILVA"},
+				        {"Área Fria - Forno 2", "3", "EDSON VICENTE DE LIMA"},
+				        {"Laboratório","Adm","GABRIEL DE ANDRADE WAKAMATSU"}
+				    }
+				)
+
+	annotation PBI_Id = 9075edf4b75542daab5e5d88fadc7b41
+

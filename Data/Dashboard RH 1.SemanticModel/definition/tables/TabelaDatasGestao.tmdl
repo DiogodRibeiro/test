@@ -1,0 +1,38 @@
+table TabelaDatasGestao
+	lineageTag: c0af7b1c-662b-4ac3-815c-c6bd554a2976
+
+	column Data
+		formatString: Short Date
+		lineageTag: 9333dc3b-1250-45ef-b338-dac1ecd5c803
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data]
+
+		variation Variation
+			isDefault
+			relationship: 713fca59-0491-49fa-98ca-1c6cf975c371
+			defaultHierarchy: LocalDateTable_1356127e-2953-4edb-8858-3a09317c910f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaDatasGestao = calculated
+		mode: import
+		source =
+				
+				UNION(
+				    SELECTCOLUMNS(
+				        FILTER('TabelaDatas', 'TabelaDatas'[Date] = DATE(2025, 1, 23)),
+				        "Data", 'TabelaDatas'[Date]
+				    ),
+				    SELECTCOLUMNS(
+				        FILTER('TabelaDatas', 'TabelaDatas'[Date] = DATE(2025, 1, 27)),
+				        "Data", 'TabelaDatas'[Date]
+				    ),
+				    SELECTCOLUMNS(
+				        FILTER('TabelaDatas', 'TabelaDatas'[Date] = DATE(2025, 2, 4)),
+				        "Data", 'TabelaDatas'[Date]
+				    )
+				)
+
+	annotation PBI_Id = 13e697f6de0f4135842e36e1ea797c86
+

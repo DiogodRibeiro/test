@@ -1,0 +1,106 @@
+table 'Porcentual Absenteísmo'
+	lineageTag: 5891d6b8-5a60-4b29-9934-234f472639d8
+
+	column Forno
+		dataType: string
+		lineageTag: 68cd2f0a-d13d-47b7-a84d-8bc7242fa734
+		summarizeBy: none
+		sourceColumn: Forno
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total horas trabalhas'
+		dataType: double
+		lineageTag: 22422257-19bd-43bd-b4b3-f28c125d6036
+		summarizeBy: sum
+		sourceColumn: Total horas trabalhas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Horas Absenteismo Mês '
+		dataType: double
+		lineageTag: ce8bb5b9-c3a3-42d3-880e-caaee7b5c14c
+		summarizeBy: sum
+		sourceColumn: "Horas Absenteismo Mês "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Absenteismo %'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 70b82797-83b6-48e3-85d5-63031ea6d840
+		summarizeBy: sum
+		sourceColumn: Absenteismo %
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 54eb4044-caa0-48bd-9907-2ee103cb8e55
+		summarizeBy: none
+		sourceColumn: Mês
+
+		variation Variation
+			isDefault
+			relationship: eba18eed-579e-4f89-abcc-ac033bca9c97
+			defaultHierarchy: LocalDateTable_9366342f-4faa-4958-9911-8a87700f97c5.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano = RIGHT('Porcentual Absenteísmo'[Mês], 4)
+		lineageTag: 8d73d318-83c5-4f43-bfcd-e9bd669ae5a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES = FORMAT('Porcentual Absenteísmo'[Mês],"MMMM")
+		lineageTag: 2403410a-1733-4112-a174-99598fb72903
+		summarizeBy: none
+		sortByColumn: 'ORDEM MES'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORDEM MES' = MONTH('Porcentual Absenteísmo'[Mês])
+		formatString: 0
+		lineageTag: 11aef186-5973-4d6a-9eff-cdff8f7ce641
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta '
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 19949b59-0844-4d2b-bba2-457deb3fcbac
+		summarizeBy: sum
+		sourceColumn: "Meta "
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Porcentual Absenteísmo' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\G0272677\Verallia\FS_JACUTINGA - RH\Indicadores\2025\Dashbord RH\Banco_de_Dados_Power_BI_RH.xlsx"), null, true),
+				    #"Porcentual Absenteísmo_Sheet" = Fonte{[Item="Porcentual Absenteísmo",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Porcentual Absenteísmo_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Forno", type text}, {"Total horas trabalhas", type number}, {"Horas Absenteismo Mês ", type number}, {"Absenteismo %", type number}, {"Mês", type any}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

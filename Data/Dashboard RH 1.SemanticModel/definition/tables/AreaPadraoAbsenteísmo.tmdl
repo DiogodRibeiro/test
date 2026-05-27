@@ -1,0 +1,55 @@
+table AreaPadraoAbsenteísmo
+	lineageTag: 7ed61110-886a-4590-8efb-28aeadb6ecfa
+
+	column Área
+		lineageTag: 7ad13f80-f24b-4304-a666-112d2c790008
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Área]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Área Padrão'
+		lineageTag: 230ebdb7-b423-4bd6-90a4-75a60693592e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Área Padrão]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forno
+		lineageTag: de68e9d7-db08-4330-b07b-7b166597ef33
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Forno]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AreaPadraoAbsenteísmo = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Área", STRING,
+				    "Área Padrão", STRING,
+				    "Forno", STRING,
+				    {
+				        {"87A0000100 - COMPOSIÇÃO FUSÃO", "COMPOSIÇÃO FUSÃO", "1&2"},
+				        {"87A0000200 - Forno APU 1", "FORNO APU 1", "1"},
+				        {"87A0000300 - Forno APU 2", "FORNO APU 2", "2"},
+				        {"87A10000CE - AREA FRIA - FORNO 1", "AREA FRIA - FORNO 1", "1"},
+				        {"87A10000IS - MAQUINA IS - FORNO 1", "MAQUINA IS - FORNO 1", "1"},
+				        {"87A20000CE - Area Fria Forno 2", "AREA FRIA - FORNO 2", "2"},
+				        {"87A20000IS - Maquina IS Forno 2", "MAQUINA IS - FORNO 2", "2"},
+				        {"87AUX61000 - MANUTENÇÃO GERAL", "MANUTENÇÃO GERAL", "1&2"},
+				        {"87AUX63000 - MANUTENCAO AREA FRIA", "MANUTENCAO AREA FRIA", "1&2"},
+				        {"87AUX64200 - MANUTENÇÃO MOLDES", "MANUTENÇÃO MOLDES", "1&2"},
+				        {"87AUX80000 - QUALIDADE", "QUALIDADE", "1&2"},
+				        {"87LOG10000 - ARMAZEM", "ARMAZEM", "1&2"},
+				        {"87OH120000 - DEPTO ADM", "DEPTO ADM", "1&2"},
+				        {"Z0T015 - LABORATORIO", "LABORATORIO", "1&2"}
+				    }
+				)
+
+	annotation PBI_Id = 3c37239ee7944582b536230d2eef328c
+

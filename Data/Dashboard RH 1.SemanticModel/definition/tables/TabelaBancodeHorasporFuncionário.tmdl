@@ -1,0 +1,62 @@
+table TabelaBancodeHorasporFuncionário
+	lineageTag: ab2742a1-4836-4c98-9aa2-63a17fdf1746
+
+	column 'MATR EMPR'
+		lineageTag: 2810d6dd-3311-4948-90ba-18991a7c9dc6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Banco de Horas[MATR EMPR]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaldoHoras
+		formatString: 0.0
+		lineageTag: 191f027b-106a-4f16-ae36-c6b99183e9bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SaldoHoras]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faixa
+		lineageTag: 34b2e654-96d9-4640-a98a-54b79abee490
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Faixa]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaBancodeHorasporFuncionário = calculated
+		mode: import
+		source =
+				
+				VAR DataMaisRecente = MAX(TabelaDatas[Date])
+				RETURN
+				ADDCOLUMNS(
+				    SUMMARIZE(
+				        FILTER('Banco de Horas', 'Banco de Horas'[Data Gestão] = DataMaisRecente),
+				        'Banco de Horas'[MATR EMPR]
+				    ),
+				    "SaldoHoras",
+				        CALCULATE(
+				            SUM('Banco de Horas'[ValorAjustado]),
+				            'Banco de Horas'[Data Gestão] = DataMaisRecente
+				        ),
+				    "Faixa",
+				        VAR Saldo =
+				            CALCULATE(
+				                SUM('Banco de Horas'[ValorAjustado]),
+				                'Banco de Horas'[Data Gestão] = DataMaisRecente
+				            )
+				        RETURN
+				            SWITCH(
+				                TRUE(),
+				                Saldo < 10, "Farol Verde",
+				                Saldo <= 16, "Farol Amarelo",
+				                Saldo > 16, "Farol Vermelho",
+				                "Indefinido"
+				            )
+				)
+
+	annotation PBI_Id = d164c1b5a8974f99afeda7e3987a16f8
+

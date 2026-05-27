@@ -1,0 +1,38 @@
+table 'Total Menor Aprendiz'
+	lineageTag: 8a0019c7-6e3a-4748-84ce-560d4d2f8b8f
+
+	column Tipo
+		lineageTag: 2c3863cc-f58c-4990-a4ea-76885650294e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		formatString: 0
+		lineageTag: 134ab4a4-206f-4d55-a145-23308c027636
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Total]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Total Menor Aprendiz' = calculated
+		mode: import
+		source =
+				
+				UNION (
+				    ROW ( "Tipo", "Cota Menor Aprendiz", "Total", 10 ),
+				    ROW (
+				        "Tipo", "Total Real",
+				        "Total",
+				        CALCULATE (
+				            COUNTROWS ( HeadCount ),
+				            HeadCount[Padrao_Categoria_Funcional] = "Menor Aprendiz"
+				        )
+				    )
+				)
+
+	annotation PBI_Id = c56b17851ded43cb968e00e6c7c19c56
+

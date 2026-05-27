@@ -1,0 +1,54 @@
+table TabelaHorasExtrasRanking
+	lineageTag: 03522d06-08d8-4a31-bb03-8172a1c34abb
+
+	column Matrícula
+		formatString: 0
+		lineageTag: 6e70d2ab-ff45-4961-821b-da81eb534f52
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Horas Extras Pagas[Matrícula]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SomaHorasExtrasAno
+		lineageTag: 592d202e-52ea-4445-9256-926349d239b1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SomaHorasExtrasAno]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nome
+		lineageTag: 5fd061da-e867-46c6-b585-786e00eed88a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Horas Extras Pagas[Nome]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		formatString: 0
+		lineageTag: 9f523401-4ba9-410f-802f-21bf6b327c13
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Horas Extras Pagas[ANO]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaHorasExtrasRanking = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    'Horas Extras Pagas', 
+				    'Horas Extras Pagas'[Nome],
+				    'Horas Extras Pagas'[Matrícula],
+				     'Horas Extras Pagas'[ANO],
+				    "SomaHorasExtrasAno", SUM('Horas Extras Pagas'[Mês - Hora])
+				)
+				```
+
+	annotation PBI_Id = 0fd37bf045414d829a07c32951be3321
+

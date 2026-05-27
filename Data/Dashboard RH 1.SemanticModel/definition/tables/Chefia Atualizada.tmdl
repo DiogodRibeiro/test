@@ -1,0 +1,223 @@
+table 'Chefia Atualizada'
+	lineageTag: 2fe158fa-1916-4e21-afc2-fe362f209eba
+
+	column 'Nome                                                         '
+		dataType: string
+		lineageTag: cf23f9f3-b5be-4586-8c7c-72c2c65ffe29
+		summarizeBy: none
+		sourceColumn: "Nome                                                         "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Nascimento '
+		dataType: string
+		lineageTag: 20a66b86-0b9e-4978-b100-4cb3f5103d07
+		summarizeBy: none
+		sourceColumn: "Data de Nascimento "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Admissão '
+		dataType: string
+		lineageTag: 62303935-953a-43f6-b6c7-c332f3afa5fe
+		summarizeBy: none
+		sourceColumn: "Data da Admissão "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cargo - Nome                        '
+		dataType: string
+		lineageTag: eaab1518-cb5c-4621-8495-a9e90b48378a
+		summarizeBy: none
+		sourceColumn: "Cargo - Nome                        "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sexo      '
+		dataType: string
+		lineageTag: 48a43c26-547c-401a-90bb-b9233d9b0116
+		summarizeBy: none
+		sourceColumn: "Sexo      "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação do Empregado                                                       '
+		dataType: string
+		lineageTag: c0b08cf4-1257-436a-9c23-46b0736b324a
+		summarizeBy: none
+		sourceColumn: "Situação do Empregado                                                       "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoria funcional '
+		dataType: string
+		lineageTag: 0c173050-d41b-443b-a7f0-4b693889a4fa
+		summarizeBy: none
+		sourceColumn: "Categoria funcional "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chefia Imediata'
+		dataType: string
+		lineageTag: 61a424db-d52e-47e7-bb99-fbac87ac121b
+		summarizeBy: none
+		sourceColumn: Chefia Imediata
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área
+		dataType: string
+		lineageTag: b1a7bce5-b38e-4da9-a6ea-6c28e4662659
+		summarizeBy: none
+		sourceColumn: Área
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATRÍCULA
+		dataType: string
+		lineageTag: d7bad654-a529-4fc8-a1bf-13c589fedca9
+		summarizeBy: none
+		sourceColumn: MATRÍCULA
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME BANCO DE DADOS'
+		dataType: string
+		lineageTag: 0bd5bbda-8862-4e76-bc85-4ba869c1e5c9
+		summarizeBy: none
+		sourceColumn: NOME BANCO DE DADOS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORÁRIO
+		dataType: string
+		lineageTag: 2e144e27-bfe2-4c66-a15f-f8e91a1d8517
+		summarizeBy: none
+		sourceColumn: HORÁRIO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column13
+		dataType: string
+		lineageTag: 679dee17-e25a-4c54-83a2-c2e130aeef4f
+		summarizeBy: none
+		sourceColumn: Column13
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column14
+		dataType: string
+		lineageTag: 6fc3fb71-28b9-4180-9799-c5f4b5a34eac
+		summarizeBy: none
+		sourceColumn: Column14
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column15
+		dataType: string
+		lineageTag: 4f9ca832-ceee-40be-afda-f34645691fc8
+		summarizeBy: none
+		sourceColumn: Column15
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column16
+		dataType: string
+		lineageTag: 037d1f7a-b041-4e7f-9e52-24275d558073
+		summarizeBy: none
+		sourceColumn: Column16
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column17
+		dataType: string
+		lineageTag: 1ea4e832-d5ae-40c1-aba4-f73f33401cfb
+		summarizeBy: none
+		sourceColumn: Column17
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column18
+		dataType: string
+		lineageTag: fd695d44-594a-4e3b-a9d9-4cc612dbd811
+		summarizeBy: none
+		sourceColumn: Column18
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column19
+		dataType: string
+		lineageTag: 89cb24fc-9c12-4cc7-9c4c-b0637708a0d7
+		summarizeBy: none
+		sourceColumn: Column19
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column20
+		dataType: string
+		lineageTag: 26d0b4e6-7648-4bec-8abc-d3c6b975f066
+		summarizeBy: none
+		sourceColumn: Column20
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Chefia Atualizada' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\G0272677\Verallia\FS_JACUTINGA - RH\Indicadores\2025\Dashbord RH\Banco_de_Dados_Power_BI_RH.xlsx"), null, true),
+				    #"Chefia Atualizada_Sheet" = Fonte{[Item="Chefia Atualizada",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Chefia Atualizada_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"MATRÍCULA", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

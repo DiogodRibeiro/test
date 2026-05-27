@@ -1,0 +1,191 @@
+table Treinamentos
+	lineageTag: 92fc348b-6949-4500-b794-26be366456b1
+
+	measure TotalParticipantesDist = ```
+			
+			DISTINCTCOUNT(Treinamentos[Nome])  -- Substitua "Tabela" e "Participante" pelos nomes corretos
+			
+			
+			```
+		formatString: 0
+		lineageTag: 16989f3d-3931-4a26-8a8d-bc3ff8fdaa37
+
+		changedProperty = IsHidden
+
+	column UN
+		dataType: string
+		lineageTag: d441e647-e3d9-4723-b464-46df1720e099
+		summarizeBy: none
+		sourceColumn: UN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Curso
+		dataType: string
+		lineageTag: 45a732b3-83ef-402b-8cb7-d73ac61a80a6
+		summarizeBy: none
+		sourceColumn: Curso
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 93148eeb-712d-4d3a-9497-2800fe2f295f
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Início'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 253f527f-e564-480a-913a-b220102c8cc5
+		summarizeBy: none
+		sourceColumn: Data de Início
+
+		variation Variation
+			isDefault
+			relationship: 44642c43-0b2f-4ff9-bee6-126997023c78
+			defaultHierarchy: LocalDateTable_dfc747c1-c531-4f62-a8df-6dce2328a68c.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de Término'
+		dataType: string
+		lineageTag: 3478973e-2b4e-4237-9b6a-54079453bbc6
+		summarizeBy: none
+		sourceColumn: Data de Término
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 42f70b3f-8680-47e0-ba3a-76b71b82f717
+		summarizeBy: none
+		sourceColumn: Nome
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição Cargo'
+		dataType: string
+		lineageTag: 8dbf5c3f-2a80-4684-a03f-76da13e426c3
+		summarizeBy: none
+		sourceColumn: Descrição Cargo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro de Custo'
+		dataType: string
+		lineageTag: 23b6a89c-3244-4cb3-a1fb-2aa69071baf1
+		summarizeBy: none
+		sourceColumn: Centro de Custo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição Dept.'
+		dataType: string
+		lineageTag: 5c152add-cf31-4b9a-99ce-bcf4da5821d9
+		summarizeBy: none
+		sourceColumn: Descrição Dept.
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Participantes'
+		dataType: string
+		lineageTag: cf9e1905-ec2f-4281-9025-42ec66a86510
+		summarizeBy: none
+		sourceColumn: Total Participantes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: bf051044-b50b-4ee0-bda0-bb2bff5d4e1e
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horas
+		dataType: int64
+		formatString: 0
+		lineageTag: bcc26ffe-06ed-44b3-94bf-6713c93708a1
+		summarizeBy: sum
+		sourceColumn: Horas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutos
+		dataType: int64
+		formatString: 0
+		lineageTag: 1426ab05-880d-410d-9459-5353a2f0e2ea
+		summarizeBy: sum
+		sourceColumn: Minutos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempoDecimal = Treinamentos[Horas]+(Treinamentos[Minutos]/60)
+		formatString: 0.0
+		lineageTag: f357d91f-bf89-47eb-b429-317a05ed3a8c
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano = YEAR(Treinamentos[Data de Início])
+		formatString: 0
+		lineageTag: 8f9b949c-a90c-4ea2-b30e-5213358bba81
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Treinamentos = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\G0272677\Verallia\FS_JACUTINGA - RH\Indicadores\2025\Dashbord RH\Banco_de_Dados_Power_BI_RH.xlsx"), null, true),
+				    Treinamentos_Sheet = Fonte{[Item="Treinamentos",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Treinamentos_Sheet, [PromoteAllScalars=true]),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Cabeçalhos Promovidos", "Duração", Splitter.SplitTextByDelimiter(":", QuoteStyle.Csv), {"Duração.1", "Duração.2"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Dividir Coluna por Delimitador",{{"Duração.1", Int64.Type}, {"Duração.2", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Duração.1", "Horas"}, {"Duração.2", "Minutos"}})
+				in
+				    #"Colunas Renomeadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

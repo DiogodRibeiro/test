@@ -1,0 +1,61 @@
+table 'Vagas em aberto'
+	lineageTag: ebc220c5-b342-4c09-8727-400d0b5137d4
+
+	measure 'Quantidade vagas em aberto' = COUNTROWS('Vagas em aberto')
+		formatString: 0
+		lineageTag: f040a9e8-4600-4c2b-801d-e91d3ada2729
+
+	column 'Vaga em aberto'
+		dataType: string
+		lineageTag: 9d3b5a38-f408-4d3d-a4c3-c5cfbd4530f8
+		summarizeBy: none
+		sourceColumn: Vaga em aberto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 535d8118-f965-4de2-9583-d61bcc1f6c8f
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área
+		dataType: string
+		lineageTag: c9f5102a-43ab-4620-8006-beea4bf9fe6e
+		summarizeBy: none
+		sourceColumn: Área
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gestor
+		dataType: string
+		lineageTag: efa2804f-6f1d-4ec0-b44b-37d2e8b385d6
+		summarizeBy: none
+		sourceColumn: Gestor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Desde quando'
+		dataType: string
+		lineageTag: 8aaa6d08-0072-42e6-94ff-b073fd31003c
+		summarizeBy: none
+		sourceColumn: Desde quando
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Vagas em aberto' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\G0272677\Verallia\FS_JACUTINGA - RH\Indicadores\2025\Dashbord RH\Banco_de_Dados_Power_BI_RH.xlsx"), null, true),
+				    #"Vagas em aberto_Sheet" = Fonte{[Item="Vagas em aberto",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Vagas em aberto_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Vaga em aberto", type text}, {"Quantidade", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

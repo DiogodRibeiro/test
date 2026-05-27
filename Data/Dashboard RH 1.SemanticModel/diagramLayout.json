@@ -1,0 +1,461 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 3009.9025740895795,
+            "y": 484.8629262909302
+          },
+          "nodeIndex": "FaixaEtariaOrdenacao",
+          "nodeLineageTag": "3f2e39ea-f006-4532-a9bb-3edb7621623f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 3293.9025740895795,
+            "y": 484.8629262909302
+          },
+          "nodeIndex": "TabelaMeses",
+          "nodeLineageTag": "3faeb147-fb8f-4456-8c9b-d546fcd38280",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 896.17019381203954,
+            "y": 606.82901668354316
+          },
+          "nodeIndex": "Horas Extras Pagas",
+          "nodeLineageTag": "562085e9-c2e2-4b64-bf5c-09f317797cda",
+          "size": {
+            "height": 670.717828295681,
+            "width": 234
+          },
+          "zIndex": 31
+        },
+        {
+          "location": {
+            "x": 4510.185573105975,
+            "y": 883.78213408872546
+          },
+          "nodeIndex": "TabelaMesesOrdem",
+          "nodeLineageTag": "d0320922-ce18-4a5b-8be8-51e863cd20b7",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 406.69168556861814,
+            "y": 504.43078499249219
+          },
+          "nodeIndex": "HeadCount",
+          "nodeLineageTag": "99bb3088-d36d-4d71-87ac-03e92c9be46a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 29
+        },
+        {
+          "location": {
+            "x": 10,
+            "y": 472.774899960991
+          },
+          "nodeIndex": "Treinamentos",
+          "nodeLineageTag": "92fc348b-6949-4500-b794-26be366456b1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 297.05853302508751,
+            "y": 150.75428251448682
+          },
+          "nodeIndex": "PCD",
+          "nodeLineageTag": "d682145f-129d-41ef-a2dd-6fab0fb9ed9b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 3861.9025740895795,
+            "y": 472.8629262909302
+          },
+          "nodeIndex": "AreaPadrao",
+          "nodeLineageTag": "bddeb67d-ff4f-4e7b-b672-1a92a6e915d2",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 2167.9025740895795,
+            "y": 476.18791892336463
+          },
+          "nodeIndex": "AreaPadraoAbsenteísmo",
+          "nodeLineageTag": "7ed61110-886a-4590-8efb-28aeadb6ecfa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 1028.4335647632224,
+            "y": 253.1649151109732
+          },
+          "nodeIndex": "Banco de Horas",
+          "nodeLineageTag": "6ad5b7db-3f52-4c89-805c-5ea995a4f7f7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 4145.9025740895795,
+            "y": 448.8629262909302
+          },
+          "nodeIndex": "TabelaDatas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1315.5409346742194,
+            "y": 147.72672797093082
+          },
+          "nodeIndex": "TabelaDatasGestao",
+          "nodeLineageTag": "c0af7b1c-662b-4ac3-815c-c6bd554a2976",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 1315.44519754939,
+            "y": 559.718286044645
+          },
+          "nodeIndex": "OrdemAreaPadraoBH.",
+          "nodeLineageTag": "3867fe51-76cf-4358-b5fb-027d5d8a9469",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 1306.6445501786691,
+            "y": 814.21309992700731
+          },
+          "nodeIndex": "TabelaHorasExtrasPorArea",
+          "nodeLineageTag": "7365d962-ad00-4364-98fc-e08139fb9507",
+          "size": {
+            "height": 207.55318203769991,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 692.4485207917968,
+            "y": 188.33929402435615
+          },
+          "nodeIndex": "Chefia Atualizada",
+          "nodeLineageTag": "2fe158fa-1916-4e21-afc2-fe362f209eba",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 1599.5409346742194,
+            "y": 419.92803546827218
+          },
+          "nodeIndex": "TabelaFaltasResumida",
+          "nodeLineageTag": "5978192c-9bec-4cd7-9e43-5de6b3658c98",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 2451.9025740895795,
+            "y": 474.8629262909302
+          },
+          "nodeIndex": "TabelaMesesOrdemAbsenteismo",
+          "nodeLineageTag": "715ce66d-c612-4d0a-aacf-f06b32a90e0d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 30
+        },
+        {
+          "location": {
+            "x": 609.10840445242911,
+            "y": 857.34703181980467
+          },
+          "nodeIndex": "Chefia&Area",
+          "nodeLineageTag": "85a13102-1d4b-49db-bda9-3b46d34d55fc",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1028.4961983430458,
+            "y": 0
+          },
+          "nodeIndex": "TabelaHorasExtrasPorFuncionario",
+          "nodeLineageTag": "484cb2ff-0a1e-412e-bea1-060255cf4cb8",
+          "size": {
+            "height": 225.82127281507991,
+            "width": 234
+          },
+          "zIndex": 27
+        },
+        {
+          "location": {
+            "x": 1454.0142709517877,
+            "y": 0
+          },
+          "nodeIndex": "TabelaBancodeHorasporArea",
+          "nodeLineageTag": "d6992a6d-15b8-4e97-b01f-debc7e795ac6",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 4701.9025740895795,
+            "y": 448.8629262909302
+          },
+          "nodeIndex": "TabelaBancodeHorasPorFuncionario",
+          "nodeLineageTag": "92454746-711e-4b2c-b7e3-0c10860b9dec",
+          "size": {
+            "height": 200,
+            "width": 520
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1489.4905847510372,
+            "y": 720.93480885986344
+          },
+          "nodeIndex": "TabelaHorasExtrasRanking",
+          "nodeLineageTag": "03522d06-08d8-4a31-bb03-8172a1c34abb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1649.9025740895795,
+            "y": 123.8629262909302
+          },
+          "nodeIndex": "TabelaBancodeHorasporFuncionário",
+          "nodeLineageTag": "ab2742a1-4836-4c98-9aa2-63a17fdf1746",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 5809.9025740895795,
+            "y": 395.8629262909302
+          },
+          "nodeIndex": "Terceiros",
+          "nodeLineageTag": "bdb34588-dfbb-41e7-a379-4ebd5d0446e3",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 6083.9025740895795,
+            "y": 479.8629262909302
+          },
+          "nodeIndex": "Vagas em aberto",
+          "nodeLineageTag": "ebc220c5-b342-4c09-8727-400d0b5137d4",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 6357.9025740895795,
+            "y": 419.8629262909302
+          },
+          "nodeIndex": "% Turn Over",
+          "nodeLineageTag": "1c91cd5d-f731-4c3d-9ec1-a70dd59ce13b",
+          "size": {
+            "height": 909.981465502599,
+            "width": 234
+          },
+          "zIndex": 33
+        },
+        {
+          "location": {
+            "x": 6631.9025740895795,
+            "y": 393.8629262909302
+          },
+          "nodeIndex": "Divergências Ponto_Atualizado",
+          "nodeLineageTag": "d8a5bd11-bf42-4696-90cd-1fc40d77265b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 6905.9025740895795,
+            "y": 431.8629262909302
+          },
+          "nodeIndex": "Absenteísmo atestado",
+          "nodeLineageTag": "a39db0ab-83a6-468d-9306-d5732142d4fb",
+          "size": {
+            "height": 423.56814681702713,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 7179.9025740895795,
+            "y": 443.8629262909302
+          },
+          "nodeIndex": "Porcentual Absenteísmo",
+          "nodeLineageTag": "5891d6b8-5a60-4b29-9934-234f472639d8",
+          "size": {
+            "height": 361.44838843624677,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 583.29742952188667,
+            "y": 1140.2990634228795
+          },
+          "nodeIndex": "BI POR MêS HORA EXTRA PAGA",
+          "nodeLineageTag": "9c424ec6-7939-499e-8ea7-1c72bfae900c",
+          "size": {
+            "height": 390.92763689047979,
+            "width": 234
+          },
+          "zIndex": 34
+        },
+        {
+          "location": {
+            "x": 7199.1453093649079,
+            "y": 853.18149697370677
+          },
+          "nodeIndex": "Absenteísmo afast 180 dias",
+          "nodeLineageTag": "1629ce5d-912a-44ed-8c2c-be1b0a63232e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 32
+        },
+        {
+          "location": {
+            "x": 2074.4805802596593,
+            "y": 762.43355772088023
+          },
+          "nodeIndex": "Total PCD",
+          "nodeLineageTag": "64fa7874-09e2-4c46-b629-313aadfc15c3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 7747.1453093649079,
+            "y": 665.61335015667964
+          },
+          "nodeIndex": "Total Cota Aprendiz",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 8021.1453093649079,
+            "y": 665.61335015667964
+          },
+          "nodeIndex": "Total Menor Aprendiz",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 44.41221629429689,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

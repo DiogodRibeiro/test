@@ -1,0 +1,564 @@
+table 'Banco de Horas'
+	lineageTag: 6ad5b7db-3f52-4c89-805c-5ea995a4f7f7
+
+	measure UltimaSemanaBH = MAX('Banco de Horas'[Semana])
+		formatString: 0
+		lineageTag: e3dd3c57-1a07-4d90-a1db-62a1b0ef69fd
+
+	measure UltimaMesBH = MAX('Banco de Horas'[MES])
+		formatString: 0
+		lineageTag: 4ddc1e9d-3714-4bd9-b018-402f25cbc954
+
+	measure TotalHorasExtrasBH = SUM('Banco de Horas'[QUANTIDADE])
+		lineageTag: 376837a3-ba2d-4910-8077-546117791a1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HorasExtrasPorSemanaBH =
+			
+			CALCULATE(
+			    SUM('Banco de Horas'[ValorAjustado]),
+			    ALLEXCEPT('Banco de Horas', 'Banco de Horas'[Semana])
+			)
+		lineageTag: bacd1dfc-12e4-43be-ae7c-3dd93cf8ae1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HorasExtrasUltimaSemanaBH = ```
+			
+			VAR SemanaMaisRecente = [UltimaSemanaBH]
+			VAR DataMaisRecente = 
+			    CALCULATE(
+			        MAX('Banco de Horas'[Data Gestão]),
+			        'Banco de Horas'[Semana] = SemanaMaisRecente
+			    )
+			RETURN
+			CALCULATE(
+			    SUM('Banco de Horas'[QUANTIDADE]),
+			    'Banco de Horas'[Data Gestão] = DataMaisRecente
+			)
+			```
+		lineageTag: b165dd52-e014-4780-a328-0fe69a645906
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HorasExtrasUltimaMesBH =
+			
+			VAR MesMaisRecente = [UltimaMesBH]
+			RETURN
+			CALCULATE(
+			    SUM(TabelaHorasExtrasPorFuncionario[SomaHorasExtras]),
+			    'Banco de Horas'[Semana] = MesMaisRecente
+			)
+		lineageTag: 936b864d-458b-4a70-816d-c02f2d4329d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiferencaHorasExtrasBH = ```
+			
+			VAR UltimaData = MAX('Banco de Horas'[Data Gestão])
+			VAR DataAnterior = 
+			    CALCULATE(
+			        MAX('Banco de Horas'[Data Gestão]),
+			        FILTER(
+			            'Banco de Horas',
+			            'Banco de Horas'[Data Gestão] < UltimaData
+			        )
+			    )
+			VAR HorasUltimaData = 
+			    CALCULATE(
+			        [TotalHorasExtrasBH],
+			        'Banco de Horas'[Data Gestão] = UltimaData
+			    )
+			VAR HorasDataAnterior = 
+			    CALCULATE(
+			        [TotalHorasExtrasBH],
+			        'Banco de Horas'[Data Gestão] = DataAnterior
+			    )
+			RETURN
+			HorasUltimaData - HorasDataAnterior
+			
+			```
+		lineageTag: 05411cb8-cf80-4107-aec4-90f0b83e7c7d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SomaValoresJANEIROBH =
+			
+			CALCULATE(
+			    SUM('Banco de Horas'[QUANTIDADE]),
+			    'Banco de Horas'[Data Gestão] = DATE(2025, 1, 16)
+			)
+		lineageTag: e643349f-8a33-4de1-962c-24d72962bf50
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiferencaMesAnteriorBH = [HorasExtrasUltimaSemanaBH]-[HorasExtrasPagasFiltroAreaBH]
+		lineageTag: a4ab0163-59bc-4c19-850c-db280b0dbdeb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiferencaHorasExtrasUltimaAtualizacao = ```
+			
+			VAR UltimaData = MAX('Banco de Horas'[Data Gestão])
+			VAR DataAnterior = 
+			    CALCULATE(
+			        MAX('Banco de Horas'[Data Gestão]),
+			        FILTER(
+			            'Banco de Horas',
+			            'Banco de Horas'[Data Gestão] < UltimaData
+			        )
+			    )
+			VAR HorasUltimaData = 
+			    CALCULATE(
+			        [TotalHorasExtrasBH],
+			        'Banco de Horas'[Data Gestão] = UltimaData
+			    )
+			VAR HorasDataAnterior = 
+			    CALCULATE(
+			        [TotalHorasExtrasBH],
+			        'Banco de Horas'[Data Gestão] = DataAnterior
+			    )
+			RETURN
+			HorasUltimaData - HorasDataAnterior
+			
+			```
+		lineageTag: df6394fb-c25f-47b3-9a66-8f651484543a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CorFlechaBH =
+			
+			IF(
+			    [DiferencaHorasExtrasBH] > 0,
+			    "Red",  -- Cor vermelha para valores positivos
+			    "Green" -- Cor verde para valores negativos
+			)
+		lineageTag: f22e7ab0-6b9c-47fd-bef7-c582a4debca5
+
+	measure IndicadorFlechaSemanalBH =
+			
+			IF(
+			    [DiferencaHorasExtrasBH] > 0,
+			    "🔴",  -- Flecha para cima
+			    "🟢"   -- Flecha para baixo
+			)
+		lineageTag: 1be73255-cb14-4c0f-b2bf-be35602f03f1
+
+	measure IndicadorFlechaMensalbh =
+			
+			IF(
+			    [DiferencaMesAnteriorBH] > 0,
+			   "🔴",  -- Flecha para cima
+			    "🟢"   -- Flecha para baixo
+			)
+		lineageTag: f17a22af-f5fb-48d3-82b5-628099634eaf
+
+	measure StatusHorasExtrasBH = ```
+			
+			IF(
+			    [DiferencaHorasExtrasBH] > 0,
+			    "Positivo",
+			    "Negativo"
+			)
+			
+			```
+		lineageTag: 7e00aa9c-70d9-4fac-99d5-a00dce731569
+
+	measure StatusHorasExtrasMesBH =
+			
+			IF(
+			    [DiferencaHorasExtrasUltimaAtualizacao] > 0,
+			    "Positivo",
+			    "Negativo"
+			)
+		lineageTag: fe725093-f723-4232-bde9-762fe5dbbf41
+
+	measure SaldoHorasUltimaDatBH =
+			
+			VAR DataMaisRecente = MAX(TabelaDatas[Date])
+			RETURN
+			IF(
+			    ISBLANK(CALCULATE(SUM('Banco de Horas'[ValorAjustado]), 'Banco de Horas'[Data Gestão] = DataMaisRecente)),
+			    0,
+			    CALCULATE(SUM('Banco de Horas'[ValorAjustado]), 'Banco de Horas'[Data Gestão] = DataMaisRecente)
+			)
+		lineageTag: 3312bd7c-3b04-4c34-abc1-6b7b98844b45
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TextoComFlechaSemanalBH =
+			
+			[IndicadorFlechaSemanalBH] & " " & FORMAT([DiferencaHorasExtrasBH], "0.00")
+		lineageTag: 2e23c15b-920b-4641-a3f2-b01ed88e27d2
+
+	measure TextoComFlechaMensalBH =
+			
+			[IndicadorFlechaMensalbh] & " " & FORMAT([DiferencaMesAnteriorBH], "0.00")
+		lineageTag: 27bf7e80-9441-42c9-85e6-d55c7a06e3a3
+
+	measure TesteHorasExtrasUltimaSemanaBH =
+			
+			VAR SemanaMaisRecente = [UltimaSemanaBH]
+			RETURN
+			CALCULATE(
+			    SUM('Banco de Horas'[QUANTIDADE]),
+			    'Banco de Horas'[Semana] = SemanaMaisRecente
+			)
+		lineageTag: c40a93fa-9897-4ec7-a317-6236a08ff441
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SaldoHorasBH =
+			
+			VAR DataMaisRecente = MAX(TabelaDatas[Date])
+			RETURN
+			IF(
+			    ISBLANK(CALCULATE(SUM('Banco de Horas'[ValorAjustado]), 'Banco de Horas'[Data Gestão] = DataMaisRecente)),
+			    0,
+			    CALCULATE(SUM('Banco de Horas'[ValorAjustado]), 'Banco de Horas'[Data Gestão] = DataMaisRecente)
+			)
+		lineageTag: e19ea565-d63f-425c-8d74-c9491d2c77db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TesteSaldoHorasGestao =
+			
+			VAR DataMaisRecente = MAX('TabelaDatasGestao'[Data])
+			RETURN
+			SUMX(
+			    VALUES('Banco de Horas'[NOME EMPPR]),
+			    IF(
+			        ISBLANK(CALCULATE(SUM('Banco de Horas'[QUANTIDADE]), 'Banco de Horas'[Data Gestão] = DataMaisRecente)),
+			        0,
+			        CALCULATE(SUM('Banco de Horas'[QUANTIDADE]), 'Banco de Horas'[Data Gestão] = DataMaisRecente)
+			    )
+			)
+		lineageTag: d06772ad-49d0-4d4e-ac2d-c85cb7fe642f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SomaMesAnteriorHorasExtrasBH = ```
+			
+			VAR MesAnterior = 
+			    VAR UltimoAnoMes = MAX('Banco de Horas'[ANOMES])
+			    VAR UltimoMes = MOD(UltimoAnoMes, 100)
+			    VAR UltimoAno = DIVIDE(UltimoAnoMes - UltimoMes, 100)
+			    RETURN IF(UltimoMes = 1, (UltimoAno - 1) * 100 + 12, UltimoAno * 100 + (UltimoMes - 1))
+			VAR AreaPadraoSelecionada = SELECTEDVALUE('Banco de Horas'[Area Padrão])
+			RETURN
+			IF(
+			    ISFILTERED('Banco de Horas'[Area Padrão]),
+			    CALCULATE(
+			        SUM('Horas Extras Pagas'[Mês - Hora]),
+			        'Horas Extras Pagas'[ANOMES] = MesAnterior,
+			        'Horas Extras Pagas'[Processo] = "MENSAL",
+			        'Horas Extras Pagas'[AreaPadrão] = AreaPadraoSelecionada
+			    ),
+			    CALCULATE(
+			        SUM('Horas Extras Pagas'[Mês - Hora]),
+			        'Horas Extras Pagas'[ANOMES] = MesAnterior,
+			        'Horas Extras Pagas'[Processo] = "MENSAL"
+			    )
+			)
+			```
+		lineageTag: 3a1d9b47-c246-4f19-9756-9de24d136b68
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MesAnteriorBH =
+			
+			VAR UltimoAnoMes = MAX('Banco de Horas'[ANOMES])
+			VAR UltimoMes = MOD(UltimoAnoMes, 100)
+			VAR UltimoAno = DIVIDE(UltimoAnoMes - UltimoMes, 100)
+			RETURN IF(UltimoMes = 1, (UltimoAno - 1) * 100 + 12, UltimoAno * 100 + (UltimoMes - 1))
+		formatString: 0
+		lineageTag: e6e59495-166c-4d6d-8c66-7e637b00d4cf
+
+	measure HorasExtrasPagasFiltroAreaBH = ```
+			
+			VAR MesAnterior = 
+			    VAR UltimoAnoMes = MAX('Banco de Horas'[ANOMES])
+			    VAR UltimoMes = MOD(UltimoAnoMes, 100)
+			    VAR UltimoAno = DIVIDE(UltimoAnoMes - UltimoMes, 100)
+			    RETURN IF(UltimoMes = 1, (UltimoAno - 1) * 100 + 12, UltimoAno * 100 + (UltimoMes - 1))
+			RETURN
+			IF(
+			    HASONEVALUE('Banco de Horas'[Area Padrão]),
+			    CALCULATE(
+			        SUM('Horas Extras Pagas'[Mês - Hora]),
+			        'Horas Extras Pagas'[ANOMES] = MesAnterior,
+			        'Horas Extras Pagas'[Processo] = "MENSAL",
+			        'Chefia Atualizada'[Área] = VALUES('Banco de Horas'[Area Padrão])
+			    ),
+			    IF(
+			        HASONEVALUE('Chefia Atualizada'[Chefia Imediata]),
+			        CALCULATE(
+			            SUM('Horas Extras Pagas'[Mês - Hora]),
+			            'Horas Extras Pagas'[ANOMES] = MesAnterior,
+			            'Horas Extras Pagas'[Processo] = "MENSAL",
+			            'Chefia Atualizada'[Chefia Imediata] = VALUES('Banco de Horas'[NOME CHEFIA])
+			        ),
+			        CALCULATE(
+			            SUM('Horas Extras Pagas'[Mês - Hora]),
+			            'Horas Extras Pagas'[ANOMES] = MesAnterior,
+			            'Horas Extras Pagas'[Processo] = "MENSAL"
+			        )
+			    )
+			)
+			```
+		lineageTag: 2ccb7ae1-d473-4372-a804-8b531516d824
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DébitoSaldoHorasUltimaDatBH =
+			
+			VAR DataMaisRecente =
+			    MAX(TabelaDatas[Date])
+			RETURN
+			IF(
+			    ISBLANK(
+			        CALCULATE(
+			            SUM('Banco de Horas'[ValorAjustado]),
+			            'Banco de Horas'[Data Gestão] = DataMaisRecente,
+			            'Banco de Horas'[DESCRICAO VERBA] = "SD Atual Débito"
+			        )
+			    ),
+			    0,
+			    CALCULATE(
+			        SUM('Banco de Horas'[ValorAjustado]),
+			        'Banco de Horas'[Data Gestão] = DataMaisRecente,
+			        'Banco de Horas'[DESCRICAO VERBA] = "SD Atual Débito"
+			    )
+			)
+		lineageTag: 7b7a1543-4f01-4d85-8b49-272698ddca75
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: 86f72adc-2115-4a1c-afb5-007103502fe2
+		summarizeBy: sum
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 85e79a10-9ff4-4408-ad92-cccd1dbde4a2
+		summarizeBy: sum
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO FOLHA'
+		dataType: string
+		lineageTag: 5b76a648-be4e-4c54-be34-343274abf591
+		summarizeBy: none
+		sourceColumn: TIPO FOLHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD ESTAB'
+		dataType: int64
+		formatString: 0
+		lineageTag: b9ea399a-e7c1-4e77-b16b-7d2f8815cb31
+		summarizeBy: sum
+		sourceColumn: COD ESTAB
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME ESTAB'
+		dataType: string
+		lineageTag: 08106834-e65c-4071-8ab1-dd23ae6c1e2a
+		summarizeBy: none
+		sourceColumn: NOME ESTAB
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD CR'
+		dataType: string
+		lineageTag: 45b737cf-e96b-4025-aff0-101752aca2df
+		summarizeBy: none
+		sourceColumn: COD CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME CR'
+		dataType: string
+		lineageTag: 4c06b9b7-d48d-4664-9c81-2524ff99af0a
+		summarizeBy: none
+		sourceColumn: NOME CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MATR CHEFIA'
+		dataType: int64
+		formatString: 0
+		lineageTag: 152d461e-1c42-4503-95ee-9fec7259fa6f
+		summarizeBy: sum
+		sourceColumn: MATR CHEFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME CHEFIA'
+		dataType: string
+		lineageTag: c3264c19-90d7-46eb-88d9-9935493be339
+		summarizeBy: none
+		sourceColumn: NOME CHEFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MATR EMPR'
+		dataType: string
+		lineageTag: 2a038792-270c-4982-900f-362221dc968d
+		summarizeBy: none
+		sourceColumn: MATR EMPR
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME EMPPR'
+		dataType: string
+		lineageTag: b74de1d6-0f7a-4af0-a986-3fe9f51bdc0b
+		summarizeBy: none
+		sourceColumn: NOME EMPPR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CRACHA
+		dataType: int64
+		formatString: 0
+		lineageTag: dc539dd9-c47a-41f6-b009-ad2f8c5063db
+		summarizeBy: sum
+		sourceColumn: CRACHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD FUNCAO'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d3f15a3-07b9-49ac-afaa-e3470432ebae
+		summarizeBy: sum
+		sourceColumn: COD FUNCAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUNCAO-DENOMINACAO
+		dataType: string
+		lineageTag: 7e70d7df-8ff9-4c92-8d96-31bfde1cb7c7
+		summarizeBy: none
+		sourceColumn: FUNCAO-DENOMINACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD VERBA'
+		dataType: int64
+		formatString: 0
+		lineageTag: 993d4875-0c5e-4411-adcd-7460fce34bb7
+		summarizeBy: sum
+		sourceColumn: COD VERBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DESCRICAO VERBA'
+		dataType: string
+		lineageTag: 37b814bf-8fe0-4c3b-994e-42d3fd0e034c
+		summarizeBy: none
+		sourceColumn: DESCRICAO VERBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4767219a-a50e-4bd0-ab54-29da8f05705f
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Gestão'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5b097967-0551-451e-b6e7-bb131734d6fe
+		summarizeBy: none
+		sourceColumn: Data Gestão
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Area Padrão' = LOOKUPVALUE(AreaPadrao[Área Padrão], AreaPadrao[Área], 'Banco de Horas'[NOME CR])
+		lineageTag: 756324d1-8513-44fe-8df8-597b66429705
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forno = LOOKUPVALUE(AreaPadrao[Forno], AreaPadrao[Área], 'Banco de Horas'[NOME CR])
+		lineageTag: 2d9f0548-a2b0-4071-9472-e76dfc943ae7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana = WEEKNUM('Banco de Horas'[Data Gestão])
+		formatString: 0
+		lineageTag: f1498205-5a15-468d-a8d0-3e24dc348153
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANOMES = CONCATENATE('Banco de Horas'[ANO],'Banco de Horas'[MES])
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a6cee52-fe45-43db-b6f8-edb4445c724e
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValorAjustado =
+			
+			IF(
+			    CONTAINSSTRING('Banco de Horas'[DESCRICAO VERBA], "SD Atual Débito"),
+			    -'Banco de Horas'[QUANTIDADE],
+			    'Banco de Horas'[QUANTIDADE]
+			)
+		lineageTag: 59dbc61e-1d2c-443a-b8ee-25136278ea74
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'NOME S/ ESPAÇO'
+		dataType: string
+		lineageTag: eaec537f-49d4-4147-a55b-9c34d79370b5
+		summarizeBy: none
+		sourceColumn: NOME S/ ESPAÇO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TesteArea = RELATED('Chefia Atualizada'[Área])
+		lineageTag: b29b5757-ce15-4fac-94b5-64cbce4dd80f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Banco de Horas' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\G0272677\Verallia\FS_JACUTINGA - RH\Indicadores\2025\Dashbord RH\Banco_de_Dados_Power_BI_RH.xlsx"), null, true),
+				    #"Banco de Horas_Sheet" = Fonte{[Item="Banco de Horas",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Banco de Horas_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ANO", Int64.Type}, {"MES", Int64.Type}, {"TIPO FOLHA", type text}, {"COD ESTAB", Int64.Type}, {"NOME ESTAB", type text}, {"COD CR", type text}, {"NOME CR", type text}, {"MATR CHEFIA", Int64.Type}, {"NOME CHEFIA", type text}, {"MATR EMPR", Int64.Type}, {"NOME EMPPR", type text}, {"CRACHA", Int64.Type}, {"COD FUNCAO", Int64.Type}, {"FUNCAO-DENOMINACAO", type text}, {"COD VERBA", Int64.Type}, {"DESCRICAO VERBA", type text}, {"QUANTIDADE", type number}, {"Data Gestão", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
