@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard RH Refatorado"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "477ad934-7e5f-4d17-9537-63a95a6629f6"
+  }
+}

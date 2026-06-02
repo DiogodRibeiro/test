@@ -1,0 +1,81 @@
+table f_porcentual_absenteasmo
+	lineageTag: 5891d6b8-5a60-4b29-9934-234f472639d8
+
+	column FORNO
+		dataType: string
+		lineageTag: 68cd2f0a-d13d-47b7-a84d-8bc7242fa734
+		summarizeBy: none
+		sourceColumn: FORNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TOTAL_HORAS_TRABALHADAS
+		dataType: double
+		lineageTag: 22422257-19bd-43bd-b4b3-f28c125d6036
+		summarizeBy: sum
+		sourceColumn: TOTAL_HORAS_TRABALHADAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MES
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 54eb4044-caa0-48bd-9907-2ee103cb8e55
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column HORAS_ABSENTEISMO_MES
+		dataType: double
+		lineageTag: 3797eee4-5bec-48e7-bc12-854e39f198bf
+		summarizeBy: sum
+		sourceColumn: HORAS_ABSENTEISMO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Meta
+		dataType: double
+		lineageTag: d965e496-c3f7-4ec1-bfe6-3500531f4f37
+		summarizeBy: sum
+		sourceColumn: Meta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ABSENTEISMO_PCT
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0ba814fd-3b90-4c38-9fb5-b150d8cef6c9
+		summarizeBy: sum
+		sourceColumn: ABSENTEISMO_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_porcentual_absenteasmo = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    #"Porcentual Absenteísmo_Sheet" = Fonte{[Item="Porcentual Absenteísmo",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Porcentual Absenteísmo_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Forno", type text}, {"Total horas trabalhas", type number}, {"Horas Absenteismo Mês", type number}, {"Mês", type date}, {"Absenteismo %", Percentage.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Forno", "FORNO"}, {"Total horas trabalhas", "TOTAL_HORAS_TRABALHADAS"}, {"Horas Absenteismo Mês", "HORAS_ABSENTEISMO_MES"}, {"Mês", "MES"}, {"Absenteismo %", "ABSENTEISMO_PCT"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Meta", Percentage.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

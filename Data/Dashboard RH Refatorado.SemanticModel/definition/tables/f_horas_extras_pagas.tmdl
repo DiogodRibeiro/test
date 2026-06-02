@@ -1,0 +1,184 @@
+table f_horas_extras_pagas
+	lineageTag: 562085e9-c2e2-4b64-bf5c-09f317797cda
+
+	column MATRICULA
+		dataType: int64
+		formatString: 0
+		lineageTag: bafc7721-7ac2-4f7f-96cc-7bd780663648
+		summarizeBy: none
+		sourceColumn: MATRICULA
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CR
+		dataType: string
+		lineageTag: 6bc9637f-572d-40d0-a687-8517f90c4999
+		summarizeBy: none
+		sourceColumn: CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO
+		dataType: int64
+		formatString: 0
+		lineageTag: 46b75c31-d64b-48c2-b667-2c5e2d8a5811
+		summarizeBy: sum
+		sourceColumn: CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO
+		dataType: string
+		lineageTag: afd1087f-70d7-40fd-950e-54d4cb172db8
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASSIFICACAO
+		dataType: string
+		lineageTag: 4e68e9fc-29a7-4404-ae3a-b0af7815c5a7
+		summarizeBy: none
+		sourceColumn: CLASSIFICACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROCESSO
+		dataType: string
+		lineageTag: 6b0ecd58-2394-4650-bfbb-ff6e1cb9dd9d
+		summarizeBy: none
+		sourceColumn: PROCESSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_HORA
+		dataType: double
+		formatString: 0
+		lineageTag: 9752b5dd-bbaa-4681-9b50-0ac3e889e71e
+		summarizeBy: sum
+		sourceColumn: MES_HORA
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_VALOR
+		dataType: int64
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 9fb26cd4-676e-4055-87be-0d3cfcee93b5
+		summarizeBy: sum
+		sourceColumn: MES_VALOR
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column MES_DT_PGTO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 407d52b8-d996-4a89-8982-7f739a75d464
+		summarizeBy: none
+		sourceColumn: MES_DT_PGTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MES
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 43924f96-e01e-4eac-9a52-20958b1784e4
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BI_VALOR
+		dataType: int64
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 738846ed-3cb8-4f9a-89ea-cd067a84e794
+		summarizeBy: sum
+		sourceColumn: BI_VALOR
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column AREA_PADRAO
+		dataType: string
+		lineageTag: ca2f2ceb-5018-4685-b346-aced0ce91b44
+		summarizeBy: none
+		sourceColumn: AREA_PADRAO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_horas_extras_pagas = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    #"Horas Extras Pagas_Sheet" = Fonte{[Item="Horas Extras Pagas",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Horas Extras Pagas_Sheet", [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos", {
+				        "Nome", "CPF", "Data Admissão", "Data Rescisão",
+				        "Estabelecimento", "Código do Centro de Custo Contabilidade"
+				    }),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas", {
+				        {"Matrícula",      type text},
+				        {"C.R.",           type text},
+				        {"Código",         Int64.Type},
+				        {"Descrição",      type text},
+				        {"Clas.",          type text},
+				        {"Processo",       type text},
+				        {"Mês -  Dt Pgto", type date},
+				        {"Mês",            type date},
+				        {"Mês - Hora",     Currency.Type},
+				        {"Mês - Valor",    Currency.Type},
+				        {"BI - Valor",     Currency.Type}
+				    }),
+				    // Colunas intermediárias para gerar AREA_PADRAO — removidas ao final
+				    #"Add Texto" = Table.AddColumn(#"Tipo Alterado", "_tmp_texto", each Text.AfterDelimiter([#"C.R."], " ", 1), type text),
+				    #"Add Maiuscula" = Table.AddColumn(#"Add Texto", "_tmp_maiuscula", each Text.Upper([_tmp_texto]), type text),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Add Maiuscula", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Linhas em Branco Removidas", each (
+				        [#"C.R."] <> "Z0A034 - PROJETO CO2" and
+				        [#"C.R."] <> "Z0T015 - LABORATORIO"
+				    )),
+				    #"Add Area Padrao" = Table.AddColumn(#"Linhas Filtradas", "AREA_PADRAO", each
+				        if [_tmp_maiuscula] = "MAQUINA IS FORNO 2" then "MAQUINA IS - FORNO 2"
+				        else if [_tmp_maiuscula] = "AREA FRIA FORNO 2" then "AREA FRIA - FORNO 2"
+				        else [_tmp_maiuscula],
+				        type text
+				    ),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Add Area Padrao", {
+				        {"Matrícula",      "MATRICULA"},
+				        {"C.R.",           "CR"},
+				        {"Código",         "CODIGO"},
+				        {"Descrição",      "DESCRICAO"},
+				        {"Clas.",          "CLASSIFICACAO"},
+				        {"Processo",       "PROCESSO"},
+				        {"Mês -  Dt Pgto", "MES_DT_PGTO"},
+				        {"Mês",            "MES"},
+				        {"Mês - Hora",     "MES_HORA"},
+				        {"Mês - Valor",    "MES_VALOR"},
+				        {"BI - Valor",     "BI_VALOR"}
+				    }),
+				    #"Intermediarias Removidas" = Table.RemoveColumns(#"Colunas Renomeadas", {
+				        "_tmp_texto", "_tmp_maiuscula"
+				    })
+				in
+				    #"Intermediarias Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

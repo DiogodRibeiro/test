@@ -1,0 +1,76 @@
+table f_vagas_em_aberto
+	lineageTag: ebc220c5-b342-4c09-8727-400d0b5137d4
+
+	column VAGA_EM_ABERTO
+		dataType: string
+		lineageTag: 9d3b5a38-f408-4d3d-a4c3-c5cfbd4530f8
+		summarizeBy: none
+		sourceColumn: VAGA_EM_ABERTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE
+		dataType: int64
+		formatString: 0
+		lineageTag: 535d8118-f965-4de2-9583-d61bcc1f6c8f
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA
+		dataType: string
+		lineageTag: c9f5102a-43ab-4620-8006-beea4bf9fe6e
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column GESTOR
+		dataType: string
+		lineageTag: efa2804f-6f1d-4ec0-b44b-37d2e8b385d6
+		summarizeBy: none
+		sourceColumn: GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESDE_QUANDO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8aaa6d08-0072-42e6-94ff-b073fd31003c
+		summarizeBy: none
+		sourceColumn: DESDE_QUANDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition f_vagas_em_aberto = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    #"Vagas em aberto_Sheet" = Fonte{[Item="Vagas em aberto",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Vagas em aberto_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos", {
+				        {"Vaga em aberto", type text},
+				        {"Quantidade",     Int64.Type},
+				        {"Área",           type text},
+				        {"Gestor",         type text},
+				        {"Desde quando",   type date}
+				    }),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado", {
+				        {"Vaga em aberto", "VAGA_EM_ABERTO"},
+				        {"Quantidade",     "QUANTIDADE"},
+				        {"Área",           "AREA"},
+				        {"Gestor",         "GESTOR"},
+				        {"Desde quando",   "DESDE_QUANDO"}
+				    })
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

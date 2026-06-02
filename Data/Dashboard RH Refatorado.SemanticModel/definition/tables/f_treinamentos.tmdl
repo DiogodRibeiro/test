@@ -1,0 +1,173 @@
+table f_treinamentos
+	lineageTag: 92fc348b-6949-4500-b794-26be366456b1
+
+	column CURSO
+		dataType: string
+		lineageTag: 45a732b3-83ef-402b-8cb7-d73ac61a80a6
+		summarizeBy: none
+		sourceColumn: CURSO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 93148eeb-712d-4d3a-9497-2800fe2f295f
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_INICIO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 253f527f-e564-480a-913a-b220102c8cc5
+		summarizeBy: none
+		sourceColumn: DATA_INICIO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATA_TERMINO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3478973e-2b4e-4237-9b6a-54079453bbc6
+		summarizeBy: none
+		sourceColumn: DATA_TERMINO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NOME
+		dataType: string
+		lineageTag: 42f70b3f-8680-47e0-ba3a-76b71b82f717
+		summarizeBy: none
+		sourceColumn: NOME
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_CARGO
+		dataType: string
+		lineageTag: 8dbf5c3f-2a80-4684-a03f-76da13e426c3
+		summarizeBy: none
+		sourceColumn: DESCRICAO_CARGO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CENTRO_CUSTO
+		dataType: string
+		lineageTag: 23b6a89c-3244-4cb3-a1fb-2aa69071baf1
+		summarizeBy: none
+		sourceColumn: CENTRO_CUSTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_DEPT
+		dataType: string
+		lineageTag: 5c152add-cf31-4b9a-99ce-bcf4da5821d9
+		summarizeBy: none
+		sourceColumn: DESCRICAO_DEPT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TOTAL_PARTICIPANTES
+		dataType: int64
+		formatString: 0
+		lineageTag: cf9e1905-ec2f-4281-9025-42ec66a86510
+		summarizeBy: sum
+		sourceColumn: TOTAL_PARTICIPANTES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: bf051044-b50b-4ee0-bda0-bb2bff5d4e1e
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORAS
+		dataType: int64
+		formatString: 0
+		lineageTag: 112a329a-259a-4cbb-9c65-8afe4f132e4c
+		summarizeBy: sum
+		sourceColumn: HORAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column MINUTOS
+		dataType: int64
+		formatString: 0
+		lineageTag: fb4aec11-928b-4b1f-9d14-395d267de228
+		summarizeBy: sum
+		sourceColumn: MINUTOS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_treinamentos = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    Treinamentos_Sheet = Fonte{[Item="Treinamentos",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Treinamentos_Sheet, [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos", {"UN"}),
+				    #"Split Duracao" = Table.SplitColumn(#"Colunas Removidas", "Duração", Splitter.SplitTextByDelimiter(":", QuoteStyle.Csv), {"HORAS", "MINUTOS"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Split Duracao", {
+				        {"HORAS",                Int64.Type},
+				        {"MINUTOS",              Int64.Type},
+				        {"Curso",                type text},
+				        {"Categoria",            type text},
+				        {"Data de Início",       type date},
+				        {"Data de Término",      type date},
+				        {"Nome",                 type text},
+				        {"Descrição Cargo",      type text},
+				        {"Centro de Custo",      type text},
+				        {"Descrição Dept.",      type text},
+				        {"Total Participantes",  Int64.Type},
+				        {"Status",               type text}
+				    }),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado", {
+				        {"Curso",               "CURSO"},
+				        {"Categoria",           "CATEGORIA"},
+				        {"Data de Início",      "DATA_INICIO"},
+				        {"Data de Término",     "DATA_TERMINO"},
+				        {"Nome",                "NOME"},
+				        {"Descrição Cargo",     "DESCRICAO_CARGO"},
+				        {"Centro de Custo",     "CENTRO_CUSTO"},
+				        {"Descrição Dept.",     "DESCRICAO_DEPT"},
+				        {"Total Participantes", "TOTAL_PARTICIPANTES"},
+				        {"Status",              "STATUS"}
+				    })
+				in
+				    #"Colunas Renomeadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

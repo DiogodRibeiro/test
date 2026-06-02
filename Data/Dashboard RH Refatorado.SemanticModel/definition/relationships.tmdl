@@ -1,0 +1,52 @@
+relationship 5a90200e-e05c-1623-47f9-7b91713663ee
+	fromColumn: f_banco_de_horas.MATR_EMPR
+	toColumn: d_headcount.MATRICULA
+
+relationship 21b2dfea-3dd3-f61c-fe75-e5707e09177c
+	fromColumn: f_horas_extras_pagas.MATRICULA
+	toColumn: d_headcount.MATRICULA
+
+relationship AutoDetected_335ddf3e-bc96-4ce2-964d-44db883186da
+	fromColumn: f_divergencia_ponto_atualizado.CPF
+	toColumn: d_headcount.CPF
+
+relationship AutoDetected_21ad5380-6779-49b1-b4e0-fea38a44a0d1
+	fromColumn: f_treinamentos.NOME
+	toColumn: d_headcount.NOME
+
+relationship a1b2c3d4-e5f6-7890-abcd-ef1234567801
+	fromColumn: f_banco_de_horas.DATA_GESTAO
+	toColumn: d_calendario.DATA
+
+relationship b2c3d4e5-f6a7-8901-bcde-f12345678902
+	fromColumn: f_horas_extras_pagas.MES
+	toColumn: d_calendario.DATA
+
+relationship c3d4e5f6-a7b8-9012-cdef-123456789003
+	fromColumn: f_turn_over.MES
+	toColumn: d_calendario.DATA
+
+relationship d4e5f6a7-b8c9-0123-def0-234567890004
+	fromColumn: f_divergencia_ponto_atualizado.COMPETENCIA
+	toColumn: d_calendario.DATA
+
+relationship b8c9d0e1-f2a3-4567-1234-678901234505
+	fromColumn: f_porcentual_absenteasmo.MES
+	toColumn: d_calendario.DATA
+
+relationship c9d0e1f2-a3b4-5678-2345-789012345606
+	fromColumn: f_absenteismo_atestado.COMPETENCIA
+	toColumn: d_calendario.DATA
+
+relationship d0e1f2a3-b4c5-6789-3456-890123456707
+	fromColumn: f_absenteismo_afast_180dias.COMPETENCIA
+	toColumn: d_calendario.DATA
+
+relationship e1f2a3b4-c5d6-7890-4567-901234567808
+	fromColumn: f_treinamentos.DATA_INICIO
+	toColumn: d_calendario.DATA
+
+relationship 7cc64e09-3a2b-3071-7860-d060a5cfb5e1
+	fromColumn: TabelaBancodeHorasporFuncionário.MATR_EMPR
+	toColumn: d_headcount.MATRICULA
+

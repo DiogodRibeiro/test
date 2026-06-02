@@ -1,0 +1,53 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup parameter
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Calendar
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup Fact
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Dimension
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Measure
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["f_horas_extras_pagas","d_headcount","f_treinamentos","f_pcd","f_banco_de_horas","f_chefia_atualizado","f_terceiros","f_vagas_em_aberto","f_turn_over","f_divergencia_ponto_atualizado","f_absenteismo_atestado","f_porcentual_absenteasmo","f_absenteismo_afast_180dias","caminho","MinData","MaxData","d_calendario","Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table f_horas_extras_pagas
+ref table d_headcount
+ref table f_treinamentos
+ref table f_banco_de_horas
+ref table TabelaBancodeHorasporFuncionário
+ref table f_terceiros
+ref table f_vagas_em_aberto
+ref table f_turn_over
+ref table f_divergencia_ponto_atualizado
+ref table f_absenteismo_atestado
+ref table f_porcentual_absenteasmo
+ref table f_absenteismo_afast_180dias
+ref table 'Total PCD'
+ref table f_pcd
+ref table d_calendario
+ref table Medidas
+
+ref cultureInfo pt-BR
+
