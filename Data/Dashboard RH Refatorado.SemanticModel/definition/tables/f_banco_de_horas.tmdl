@@ -1,0 +1,135 @@
+table f_banco_de_horas
+	lineageTag: 6ad5b7db-3f52-4c89-805c-5ea995a4f7f7
+
+	column ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: 86f72adc-2115-4a1c-afb5-007103502fe2
+		summarizeBy: sum
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 85e79a10-9ff4-4408-ad92-cccd1dbde4a2
+		summarizeBy: sum
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CR
+		dataType: string
+		lineageTag: 45b737cf-e96b-4025-aff0-101752aca2df
+		summarizeBy: none
+		sourceColumn: COD_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATR_CHEFIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 152d461e-1c42-4503-95ee-9fec7259fa6f
+		summarizeBy: sum
+		sourceColumn: MATR_CHEFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATR_EMPR
+		dataType: string
+		lineageTag: 2a038792-270c-4982-900f-362221dc968d
+		summarizeBy: none
+		sourceColumn: MATR_EMPR
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_VERBA
+		dataType: int64
+		formatString: 0
+		lineageTag: 993d4875-0c5e-4411-adcd-7460fce34bb7
+		summarizeBy: sum
+		sourceColumn: COD_VERBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_VERBA
+		dataType: string
+		lineageTag: 37b814bf-8fe0-4c3b-994e-42d3fd0e034c
+		summarizeBy: none
+		sourceColumn: DESCRICAO_VERBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4767219a-a50e-4bd0-ab54-29da8f05705f
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_GESTAO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5b097967-0551-451e-b6e7-bb131734d6fe
+		summarizeBy: none
+		sourceColumn: DATA_GESTAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AREA
+		dataType: string
+		lineageTag: bc8335be-56e4-44f4-854e-1fae38b0e756
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_banco_de_horas = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    #"Banco de Horas_Sheet" = Fonte{[Item="Banco de Horas",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Banco de Horas_Sheet", [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos", {
+				        "NOME EMPPR", "NOME CHEFIA", "NOME CR", "NOME S/ ESPAÇO",
+				        "TIPO FOLHA", "COD ESTAB", "NOME ESTAB",
+				        "CRACHA", "COD FUNCAO", "FUNCAO-DENOMINACAO"
+				    }),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas", {
+				        {"ANO",             Int64.Type},
+				        {"MES",             Int64.Type},
+				        {"COD CR",          type text},
+				        {"MATR CHEFIA",     Int64.Type},
+				        {"MATR EMPR",       Int64.Type},
+				        {"COD VERBA",       Int64.Type},
+				        {"DESCRICAO VERBA", type text},
+				        {"QUANTIDADE",      type number},
+				        {"Data Gestão",     type date}
+				    }),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado", {
+				        {"COD CR",          "COD_CR"},
+				        {"MATR CHEFIA",     "MATR_CHEFIA"},
+				        {"MATR EMPR",       "MATR_EMPR"},
+				        {"COD VERBA",       "COD_VERBA"},
+				        {"DESCRICAO VERBA", "DESCRICAO_VERBA"},
+				        {"Data Gestão",     "DATA_GESTAO"}
+				        // ANO, MES, QUANTIDADE — palavra única, já estão corretos
+				    }),
+				    #"Merged Queries" = Table.NestedJoin(#"Colunas Renomeadas", {"MATR_EMPR"}, f_chefia_atualizado, {"MATRICULA"}, "f_chefia_atualizado", JoinKind.LeftOuter),
+				    #"Expanded f_chefia_atualizado" = Table.ExpandTableColumn(#"Merged Queries", "f_chefia_atualizado", {"AREA"}, {"AREA"})
+				in
+				    #"Expanded f_chefia_atualizado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

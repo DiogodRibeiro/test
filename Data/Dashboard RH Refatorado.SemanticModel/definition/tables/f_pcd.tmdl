@@ -1,0 +1,31 @@
+table f_pcd
+	lineageTag: 14d20111-ce64-49be-b5df-bf9d91ce6cdc
+
+	column Detalhamento
+		dataType: string
+		lineageTag: 16a2b366-8974-4627-aa26-98407ba4a2e8
+		summarizeBy: none
+		sourceColumn: Detalhamento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pcd = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    PCD_Sheet = Fonte{[Item="PCD",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(PCD_Sheet, [PromoteAllScalars=true]),
+				    // Mantida apenas: Detalhamento
+				    #"Colunas Selecionadas" = Table.SelectColumns(#"Cabeçalhos Promovidos", {"Detalhamento"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Selecionadas",{
+				        {"Detalhamento", type text}
+				    })
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

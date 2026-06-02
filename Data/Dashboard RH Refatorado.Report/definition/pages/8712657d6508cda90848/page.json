@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8712657d6508cda90848",
+  "displayName": "Horas Extras",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "629f95324a727c5c0ca7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "f_horas_extras_pagas"
+              }
+            },
+            "Property": "MES_VALOR"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "8fde847c5edf0d9e805c",
+    "type": "Default",
+    "parameters": [],
+    "referenceScope": "CrossReport"
+  },
+  "visualInteractions": [
+    {
+      "source": "eb8d901d41602ac54173",
+      "target": "153223dfc974d8461094",
+      "type": "NoFilter"
+    }
+  ]
+}

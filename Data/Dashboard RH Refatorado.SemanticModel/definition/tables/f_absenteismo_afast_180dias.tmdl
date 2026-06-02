@@ -1,0 +1,92 @@
+table f_absenteismo_afast_180dias
+	lineageTag: 1629ce5d-912a-44ed-8c2c-be1b0a63232e
+
+	column NOME
+		dataType: string
+		lineageTag: dcf9d69d-296c-4035-aaed-33941b4736f1
+		summarizeBy: none
+		sourceColumn: NOME
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOTIVO
+		dataType: string
+		lineageTag: 96816779-10f4-4482-8ea8-30b8ef40a857
+		summarizeBy: none
+		sourceColumn: MOTIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA
+		dataType: string
+		lineageTag: 068263ef-0fe0-47b1-8a60-efd7c33cd63e
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORAS_AFASTAMENTO_MES
+		dataType: double
+		lineageTag: a575fd66-1023-4e75-865e-f2c57138fec2
+		summarizeBy: sum
+		sourceColumn: HORAS_AFASTAMENTO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PCT
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 730d0b83-c61b-4d68-8519-2f8bdcd81d1d
+		summarizeBy: sum
+		sourceColumn: PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a3d53810-e3fb-4066-b378-8aa78e26f940
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition f_absenteismo_afast_180dias = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    #"Absenteísmo afast 180 dias_Sheet" = Fonte{[Item="Absenteísmo afast 180 dias",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Absenteísmo afast 180 dias_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos", {
+				        {"Nome",                  type text},
+				        {"Motivo",                type text},
+				        {"Área",                  type text},
+				        {"Horas afastamento mês", type number},
+				        {"%",                     type number},
+				        {"Competência",           type date}
+				    }),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas em Branco Removidas", {
+				        {"Nome",                  "NOME"},
+				        {"Motivo",                "MOTIVO"},
+				        {"Área",                  "AREA"},
+				        {"Horas afastamento mês", "HORAS_AFASTAMENTO_MES"},
+				        {"%",                     "PCT"},
+				        {"Competência",           "COMPETENCIA"}
+				    }),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"PCT", Percentage.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

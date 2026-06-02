@@ -1,0 +1,67 @@
+expression caminho = "C:\Users\diogo.souza\Documents\powerbi\Verallia\novo_modelo\Banco_de_Dados_Power_BI_RH_Novo_Modelo.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4e108e0f-4d0b-45e7-b31f-ebb97a553641
+	queryGroup: parameter
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression MinData =
+		let
+		    Source = #date(2024, 1, 1)
+		in
+		    Source
+	lineageTag: c99cb008-b8ed-4d1a-bee3-871ea6a42294
+	queryGroup: Calendar
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+expression MaxData = ```
+		let 
+		Source
+		= Date.AddYears(DateTime.Date(DateTime.LocalNow()),5)
+		 in
+		Source
+		```
+	lineageTag: b1ce179b-2acd-4f54-9771-37dda55f168d
+	queryGroup: Calendar
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+expression f_chefia_atualizado =
+		let
+		    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+		    #"Chefia Atualizada_Sheet" = Fonte{[Item="Chefia Atualizada",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Chefia Atualizada_Sheet", [PromoteAllScalars=true]),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos", {
+		        "Nome", "Data de Nascimento", "Data da Admissão", "Cargo - Nome",
+		        "Sexo", "Situação do Empregado", "Categoria funcional",
+		        "NOME BANCO DE DADOS",
+		        "Column13", "Column14", "Column15", "Column16",
+		        "Column17", "Column18", "Column19", "Column20"
+		    }),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas", {
+		        {"MATRÍCULA",       Int64.Type},
+		        {"Chefia Imediata", type text},
+		        {"Área",            type text},
+		        {"HORÁRIO",         type text}
+		    }),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado", {
+		        {"MATRÍCULA",       "MATRICULA"},
+		        {"Chefia Imediata", "CHEFIA_IMEDIATA"},
+		        {"Área",            "AREA"},
+		        {"HORÁRIO",         "HORARIO"}
+		    })
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 53389241-e01f-4abb-9ded-81143e4ffab4
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

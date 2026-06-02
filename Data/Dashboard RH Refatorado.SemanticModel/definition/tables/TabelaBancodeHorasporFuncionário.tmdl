@@ -1,0 +1,72 @@
+table TabelaBancodeHorasporFuncionário
+	lineageTag: ab2742a1-4836-4c98-9aa2-63a17fdf1746
+
+	column MATR_EMPR
+		lineageTag: 2810d6dd-3311-4948-90ba-18991a7c9dc6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: f_banco_de_horas[MATR_EMPR]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaldoHoras
+		formatString: 0.0
+		lineageTag: 191f027b-106a-4f16-ae36-c6b99183e9bc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SaldoHoras]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faixa
+		lineageTag: 34b2e654-96d9-4640-a98a-54b79abee490
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Faixa]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaBancodeHorasporFuncionário = calculated
+		mode: import
+		source = ```
+				
+				VAR DataMaisRecente = 
+				    CALCULATE(
+				        MAX(f_banco_de_horas[DATA_GESTAO]),
+				        ALL(f_banco_de_horas)
+				    )
+				VAR Base =
+				    ADDCOLUMNS(
+				        SUMMARIZE(
+				            FILTER(f_banco_de_horas, f_banco_de_horas[DATA_GESTAO] = DataMaisRecente),
+				            f_banco_de_horas[MATR_EMPR]
+				        ),
+				        "SaldoHoras",
+				            CALCULATE(
+				                SUMX(
+				                    f_banco_de_horas,
+				                    IF(
+				                        CONTAINSSTRING(f_banco_de_horas[DESCRICAO_VERBA], "SD Atual Débito"),
+				                        -f_banco_de_horas[QUANTIDADE],
+				                        f_banco_de_horas[QUANTIDADE]
+				                    )
+				                ),
+				                f_banco_de_horas[DATA_GESTAO] = DataMaisRecente
+				            )
+				    )
+				RETURN
+				ADDCOLUMNS(
+				    Base,
+				    "Faixa",
+				        SWITCH(
+				            TRUE(),
+				            [SaldoHoras] < 10,  "Farol Verde",
+				            [SaldoHoras] <= 16, "Farol Amarelo",
+				            [SaldoHoras] > 16,  "Farol Vermelho",
+				            "Indefinido"
+				        )
+				)
+				```
+
+	annotation PBI_Id = d164c1b5a8974f99afeda7e3987a16f8
+

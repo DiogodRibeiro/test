@@ -1,0 +1,259 @@
+table d_headcount
+	lineageTag: 99bb3088-d36d-4d71-87ac-03e92c9be46a
+
+	column FaixaIdade =
+			
+			VAR _Idade = DATEDIFF(d_headcount[DATA_NASCIMENTO], TODAY(), YEAR)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _Idade >= 18 && _Idade <= 25, "18-25 anos",
+			        _Idade >= 26 && _Idade <= 35, "26-35 anos",
+			        _Idade >= 36 && _Idade <= 45, "36-45 anos",
+			        _Idade >= 46 && _Idade <= 55, "46-55 anos",
+			        _Idade >= 56,                 ">56 anos",
+			        "Outros"
+			    )
+		lineageTag: d6f16cb6-9e02-488c-b8fd-f87a0117d9a9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaixaTempoDeCasa =
+			
+			VAR _TempoDeCasa = DATEDIFF(d_headcount[DATA_ADMISSAO], TODAY(), MONTH)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _TempoDeCasa >= 0   && _TempoDeCasa <= 12,  "<1 ano",
+			        _TempoDeCasa >= 13  && _TempoDeCasa <= 60,  "1-4 anos",
+			        _TempoDeCasa >= 61  && _TempoDeCasa <= 120, "5-10 anos",
+			        _TempoDeCasa >= 121 && _TempoDeCasa <= 180, "11-15 anos",
+			        _TempoDeCasa >= 181 && _TempoDeCasa <= 300, "16-25 anos",
+			        _TempoDeCasa >= 301,                        ">25 anos",
+			        "Outros"
+			    )
+		lineageTag: cfb108e2-50be-49a6-b5c8-af23d8059581
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CR_CODIGO
+		dataType: string
+		lineageTag: e7a8dbdd-935b-441c-bb1a-cf458f21adb8
+		summarizeBy: none
+		sourceColumn: CR_CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CR_NOME
+		dataType: string
+		lineageTag: 5fd66774-3450-48eb-93d2-ddafd80864e9
+		summarizeBy: none
+		sourceColumn: CR_NOME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATRICULA
+		dataType: int64
+		formatString: 0
+		lineageTag: 0af359d4-9a2e-4309-b8c0-74c2aab3e712
+		summarizeBy: none
+		sourceColumn: MATRICULA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME
+		dataType: string
+		lineageTag: 4856fc9f-ab75-489b-b1d0-0ae753475b9e
+		summarizeBy: none
+		sourceColumn: NOME
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_NASCIMENTO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 97e77a39-18a4-4375-9320-c8256cbb7450
+		summarizeBy: none
+		sourceColumn: DATA_NASCIMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATA_ADMISSAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4e7179e8-c8ee-40fe-b7fc-dc7a3144ad64
+		summarizeBy: none
+		sourceColumn: DATA_ADMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CARGO_CODIGO
+		dataType: int64
+		formatString: 0
+		lineageTag: 94081454-96c6-4754-881d-b0bd4bb28268
+		summarizeBy: sum
+		sourceColumn: CARGO_CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARGO_NOME
+		dataType: string
+		lineageTag: 4a045984-339b-44ce-8609-c0dab53f9232
+		summarizeBy: none
+		sourceColumn: CARGO_NOME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEXO
+		dataType: string
+		lineageTag: b6f3f751-8ebe-4454-8c29-88115a818ac2
+		summarizeBy: none
+		sourceColumn: SEXO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACAO_EMPREGADO
+		dataType: string
+		lineageTag: a65bc416-744b-4d15-89f9-d5132668381b
+		summarizeBy: none
+		sourceColumn: SITUACAO_EMPREGADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA_FUNCIONAL
+		dataType: string
+		lineageTag: e01cf492-20fe-4a4a-9e4e-ade9e22e10e3
+		summarizeBy: none
+		sourceColumn: CATEGORIA_FUNCIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPF
+		dataType: int64
+		formatString: 0
+		lineageTag: e68bd3ba-f99d-4544-8c3e-1878a0a486c3
+		summarizeBy: none
+		sourceColumn: CPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHEFIA_MATRICULA
+		dataType: int64
+		formatString: 0
+		lineageTag: 465decc9-f9c7-42f0-a950-61677c93d9c1
+		summarizeBy: sum
+		sourceColumn: CHEFIA_MATRICULA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHEFIA_NOME
+		dataType: string
+		lineageTag: e432c370-f11e-4205-aeaa-72653070cfc0
+		summarizeBy: none
+		sourceColumn: CHEFIA_NOME
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA_CHEFIA
+		dataType: string
+		lineageTag: 8b5e2bfa-888f-4625-a4d2-026e3b60fd13
+		summarizeBy: none
+		sourceColumn: AREA_CHEFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORARIO_CHEFIA
+		dataType: string
+		lineageTag: 2675ce02-e6ef-4e79-9a7f-9081eb0de9e9
+		summarizeBy: none
+		sourceColumn: HORARIO_CHEFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Padrao_Categoria_Funcional =
+			
+			VAR _Categoria = d_headcount[CATEGORIA_FUNCIONAL]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        CONTAINSSTRING(_Categoria, "Classe"),     "CADRE",
+			        CONTAINSSTRING(_Categoria, "Menor Apre"), "Menor aprendiz",
+			        _Categoria
+			    )
+		lineageTag: 76a900f6-ecbf-440c-a920-72d30a47e5a3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_headcount = m
+		mode: import
+		queryGroup: Dimension
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    HeadCount_Sheet = Fonte{[Item="HeadCount",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(HeadCount_Sheet, [PromoteAllScalars=true]),
+				    #"Colunas Selecionadas" = Table.SelectColumns(#"Cabeçalhos Promovidos", {
+				        "Centro de Resultado - Código",
+				        "Centro de Resultado - Nome",
+				        "Matrícula",
+				        "Nome",
+				        "Data de Nascimento",
+				        "Data da Admissão",
+				        "Cargo - Código",
+				        "Cargo - Nome",
+				        "Sexo",
+				        "Situação do Empregado",
+				        "Categoria funcional",
+				        "CPF",
+				        "Chefia Imediata - Matrícula",
+				        "Chefia Imediata - Nome"
+				    }),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Selecionadas", each ([Nome] <> null)),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas", {
+				        {"Centro de Resultado - Código", type text},
+				        {"Centro de Resultado - Nome",   type text},
+				        {"Matrícula",                    Int64.Type},
+				        {"Nome",                         type text},
+				        {"Data de Nascimento",           type date},
+				        {"Data da Admissão",             type date},
+				        {"Cargo - Código",               Int64.Type},
+				        {"Cargo - Nome",                 type text},
+				        {"Sexo",                         type text},
+				        {"Situação do Empregado",        type text},
+				        {"Categoria funcional",          type text},
+				        {"CPF",                          Int64.Type},
+				        {"Chefia Imediata - Matrícula",  Int64.Type},
+				        {"Chefia Imediata - Nome",       type text}
+				    }),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado", {
+				        {"Centro de Resultado - Código", "CR_CODIGO"},
+				        {"Centro de Resultado - Nome",   "CR_NOME"},
+				        {"Matrícula",                    "MATRICULA"},
+				        {"Nome",                         "NOME"},
+				        {"Data de Nascimento",           "DATA_NASCIMENTO"},
+				        {"Data da Admissão",             "DATA_ADMISSAO"},
+				        {"Cargo - Código",               "CARGO_CODIGO"},
+				        {"Cargo - Nome",                 "CARGO_NOME"},
+				        {"Sexo",                         "SEXO"},
+				        {"Situação do Empregado",        "SITUACAO_EMPREGADO"},
+				        {"Categoria funcional",          "CATEGORIA_FUNCIONAL"},
+				        {"CPF",                          "CPF"},
+				        {"Chefia Imediata - Matrícula",  "CHEFIA_MATRICULA"},
+				        {"Chefia Imediata - Nome",       "CHEFIA_NOME"}
+				    }),
+				    #"Merged Queries" = Table.NestedJoin(#"Colunas Renomeadas", {"MATRICULA"}, f_chefia_atualizado, {"MATRICULA"}, "f_chefia_atualizado", JoinKind.LeftOuter),
+				    #"Expanded f_chefia_atualizado" = Table.ExpandTableColumn(#"Merged Queries", "f_chefia_atualizado", {"AREA", "HORARIO"}, {"AREA_CHEFIA", "HORARIO_CHEFIA"})
+				in
+				    #"Expanded f_chefia_atualizado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

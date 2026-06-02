@@ -1,0 +1,170 @@
+table f_divergencia_ponto_atualizado
+	lineageTag: d8a5bd11-bf42-4696-90cd-1fc40d77265b
+
+	column PERIODO_DTINI
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 88438015-9662-40ef-b2e2-3646d455d4d9
+		summarizeBy: none
+		sourceColumn: PERIODO_DTINI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PERIODO_DTFIM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d6736049-26d7-4179-a16f-4ab824f0e9e4
+		summarizeBy: none
+		sourceColumn: PERIODO_DTFIM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATA_OCORRENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b1bc15cd-2aec-49ba-9cb9-7537ac48e7b0
+		summarizeBy: none
+		sourceColumn: DATA_OCORRENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column COD_CR
+		dataType: string
+		lineageTag: 2dd3710f-6c5a-48e3-91c8-4723a73051dd
+		summarizeBy: none
+		sourceColumn: COD_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATR_CHEFIA
+		dataType: int64
+		formatString: 0
+		lineageTag: e506895d-9bc3-451d-857f-bd11e1142aff
+		summarizeBy: sum
+		sourceColumn: MATR_CHEFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATR_EMPR
+		dataType: int64
+		formatString: 0
+		lineageTag: a1a76ae2-c648-4d1a-9c7d-ccf4938c9899
+		summarizeBy: sum
+		sourceColumn: MATR_EMPR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPF
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e52d0e2-3bb0-468c-b1b3-9ba07a4a038f
+		summarizeBy: none
+		sourceColumn: CPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_VERBA
+		dataType: int64
+		formatString: 0
+		lineageTag: 01467232-9940-45ba-b022-efa172ee3854
+		summarizeBy: sum
+		sourceColumn: COD_VERBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_VERBA
+		dataType: string
+		lineageTag: 66a89a4b-e364-4231-8b58-6c48d4afa0f4
+		summarizeBy: none
+		sourceColumn: DESCRICAO_VERBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		lineageTag: 292ca039-30d6-4af8-be0a-c255a071543c
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 89ed7423-f9ef-4184-9dea-e7e7a0bebb61
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column FUNCAO_DENOMINACAO
+		dataType: string
+		lineageTag: 750f6a36-22ef-4805-8d05-175109c0c9a3
+		summarizeBy: none
+		sourceColumn: FUNCAO_DENOMINACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_divergencia_ponto_atualizado = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    #"Divergências Ponto_Atualizado_Sheet" = Fonte{[Item="Divergências Ponto_Atualizado",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Divergências Ponto_Atualizado_Sheet", [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos", {
+				        "NOME EMPPR", "NOME CHEFIA", "NOME CR", "EMPRESA",
+				        "COD ESTAB", "NOME ESTAB",
+				        "CÓDIGO DO CENTRO CUSTO CONTABILIDADE",
+				        "CRACHA", "COD FUNCAO"
+				    }),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas", {
+				        {"PERIODO - DTINI",    type date},
+				        {"PERIODO - DTFIM",    type date},
+				        {"DATA DA OCORRÊNCIA", type date},
+				        {"COD CR",             type text},
+				        {"MATR CHEFIA",        Int64.Type},
+				        {"MATR EMPR",          Int64.Type},
+				        {"CPF",                Int64.Type},
+				        {"COD VERBA",          Int64.Type},
+				        {"DESCRICAO VERBA",    type text},
+				        {"VALOR",              type number},
+				        {"COMPETÊNCIA",        type date},
+				        {"FUNCAO-DENOMINACAO",    type text}
+				    }),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado", {
+				        {"PERIODO - DTINI",    "PERIODO_DTINI"},
+				        {"PERIODO - DTFIM",    "PERIODO_DTFIM"},
+				        {"DATA DA OCORRÊNCIA", "DATA_OCORRENCIA"},
+				        {"COD CR",             "COD_CR"},
+				        {"MATR CHEFIA",        "MATR_CHEFIA"},
+				        {"MATR EMPR",          "MATR_EMPR"},
+				        {"CPF",                "CPF"},
+				        {"COD VERBA",          "COD_VERBA"},
+				        {"DESCRICAO VERBA",    "DESCRICAO_VERBA"},
+				        {"VALOR",              "VALOR"},
+				        {"COMPETÊNCIA",        "COMPETENCIA"},
+				        {"FUNCAO-DENOMINACAO",        "FUNCAO_DENOMINACAO"}
+				    })
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

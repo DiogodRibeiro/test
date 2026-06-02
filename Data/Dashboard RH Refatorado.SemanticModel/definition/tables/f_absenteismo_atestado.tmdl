@@ -1,0 +1,91 @@
+table f_absenteismo_atestado
+	lineageTag: a39db0ab-83a6-468d-9306-d5732142d4fb
+
+	column CASOS_QUEIXAS
+		dataType: string
+		lineageTag: 8b353e94-0d1d-4cd8-9aea-af7209bd0017
+		summarizeBy: none
+		sourceColumn: CASOS_QUEIXAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column SETOR
+		dataType: string
+		lineageTag: 81712298-da92-423e-a884-f65090d07bee
+		summarizeBy: none
+		sourceColumn: SETOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE_DIAS
+		dataType: int64
+		formatString: 0
+		lineageTag: 5180604c-732f-4fab-8a17-3c0d19caffb4
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE_DIAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCT_DIAS
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3341bb69-cd37-4d16-bdcf-bf8d141e8703
+		summarizeBy: sum
+		sourceColumn: PCT_DIAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO_FOLHA
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae89e48-574e-4eef-b595-ddc5c86ab522
+		summarizeBy: sum
+		sourceColumn: CODIGO_FOLHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: ca06429d-0596-4802-99ad-f747735c549c
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition f_absenteismo_atestado = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(caminho), null, true),
+				    #"Absenteísmo atestado_Sheet" = Fonte{[Item="Absenteísmo atestado",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Absenteísmo atestado_Sheet", [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos", {"Column7"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas", {
+				        {"Casos/queixas:",  type text},
+				        {"Setor",           type text},
+				        {"Quantidade dias", Int64.Type},
+				        {"taxa gravidade",  Percentage.Type},
+				        {"Código folha",    Int64.Type},
+				        {"Competência",     type date}
+				    }),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado", {
+				        {"Casos/queixas:",  "CASOS_QUEIXAS"},
+				        {"Setor",           "SETOR"},
+				        {"Quantidade dias", "QUANTIDADE_DIAS"},
+				        {"taxa gravidade",  "PCT_DIAS"},
+				        {"Código folha",    "CODIGO_FOLHA"},
+				        {"Competência",     "COMPETENCIA"}
+				    })
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

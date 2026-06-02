@@ -1,0 +1,362 @@
+/// Tabela dimensão de calendário que organiza datas e indicadores temporais (ano, mês, trimestre, semana), incluindo informações de feriados e futuro, usada para análises temporais em relatórios e bancos de dados.
+table d_calendario
+	lineageTag: 09757879-ec91-46e9-992f-5fa867d7d2f4
+	dataCategory: Time
+
+	column DATA
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 568a048d-df7d-4e55-930a-70b34fdd51ad
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2182c2ee-1ac5-47a6-917f-e02263621e19
+		summarizeBy: count
+		sourceColumn: DATA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: fd0fa559-f938-4e09-8637-30a29e4defbf
+		summarizeBy: sum
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE
+		dataType: int64
+		formatString: 0
+		lineageTag: c9174201-cbf5-4855-8e62-12d124c28e9b
+		summarizeBy: sum
+		sourceColumn: TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_NO
+		dataType: int64
+		formatString: 0
+		lineageTag: 7dee29aa-067b-4236-ab04-4023c674b628
+		summarizeBy: sum
+		sourceColumn: MES_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: f65e5734-db88-49bf-9e67-ec5fc1776e1a
+		summarizeBy: sum
+		sourceColumn: DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_MES_DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cf3df3d-033a-492a-a551-42064010668e
+		summarizeBy: sum
+		sourceColumn: ANO_MES_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: string
+		lineageTag: dd2e09c7-0033-4d3f-8e6a-a339469e80f1
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_ANO
+		dataType: string
+		lineageTag: 71cfda8e-b4ba-4473-a469-c7c0cdb05154
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROXIMO_MES_ANO
+		dataType: string
+		lineageTag: 560667bf-1a8f-4a02-a4d5-f5ba36fdc38f
+		summarizeBy: none
+		sourceColumn: PROXIMO_MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROXIMO_ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: df7be3da-5f8f-4555-8baa-b0869116e8e0
+		summarizeBy: sum
+		sourceColumn: PROXIMO_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROXIMO_ANO_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: fb353445-59d1-49fe-a691-ef45df05abe9
+		summarizeBy: sum
+		sourceColumn: PROXIMO_ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE_ANO
+		dataType: string
+		lineageTag: 46eb53a6-7a54-4570-a25e-a5c1b5a34d66
+		summarizeBy: none
+		sourceColumn: TRIMESTRE_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_DA_SEMANA
+		dataType: int64
+		formatString: 0
+		lineageTag: 5774819c-ade5-4a6e-ae27-3733f6e9b9f3
+		summarizeBy: sum
+		sourceColumn: DIA_DA_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_DO_DIA
+		dataType: string
+		lineageTag: 5a85c3ad-c305-4de3-983b-5ca9a2155e57
+		summarizeBy: none
+		sourceColumn: NOME_DO_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMANA_DO_ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: 43fdd9f0-4469-449b-bbfd-07da2ffe036a
+		summarizeBy: sum
+		sourceColumn: SEMANA_DO_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMANA_ANO
+		dataType: string
+		lineageTag: 5c04d6a0-cc89-4bb4-b396-de17879317ca
+		summarizeBy: none
+		sourceColumn: SEMANA_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMANA_PRIMEIRO_DIA
+		dataType: string
+		lineageTag: 5723db68-421c-4185-b996-b81e918a7214
+		summarizeBy: none
+		sourceColumn: SEMANA_PRIMEIRO_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_SEMANA
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d59895-e0e5-42ef-bccf-7eda77f57364
+		summarizeBy: sum
+		sourceColumn: ANO_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 66ceb468-0ee6-4e84-a0f6-90bf89fe2df8
+		summarizeBy: sum
+		sourceColumn: ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_TRIMESTRE
+		dataType: int64
+		formatString: 0
+		lineageTag: 44c7ae21-0f29-4798-af69-7138e60d438e
+		summarizeBy: sum
+		sourceColumn: ANO_TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUTURO
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4861aa17-a150-4a3c-b79e-fc7be5d256de
+		summarizeBy: none
+		sourceColumn: FUTURO
+
+		annotation SummarizationSetBy = Automatic
+
+	column OFFSET_DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ef84a25-f5c8-4539-8694-dde08c57458e
+		summarizeBy: sum
+		sourceColumn: OFFSET_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column OFFSET_SEMANA
+		dataType: int64
+		formatString: 0
+		lineageTag: 81a0a2df-06bc-44e8-a889-cb42d3dc52ef
+		summarizeBy: sum
+		sourceColumn: OFFSET_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column OFFSET_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a705a63-e7a2-423f-a296-11ec3bbb3eb2
+		summarizeBy: sum
+		sourceColumn: OFFSET_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column OFFSET_TRIMESTRE
+		dataType: int64
+		formatString: 0
+		lineageTag: d2e62366-5e8e-48ae-a999-4e622a1b2a11
+		summarizeBy: sum
+		sourceColumn: OFFSET_TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OFFSET_ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: ad2ea340-be61-400d-b62d-fdd984e89991
+		summarizeBy: sum
+		sourceColumn: OFFSET_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMANA_COMPLETA
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0c9062b2-421e-4f55-a997-2a8903969f00
+		summarizeBy: none
+		sourceColumn: SEMANA_COMPLETA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_COMPLETO
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3c34cfa0-4f02-49a3-a7ff-81412f7009fb
+		summarizeBy: none
+		sourceColumn: MES_COMPLETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE_COMPLETO
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c73861ff-0983-4e7d-934b-827f2cb77c35
+		summarizeBy: none
+		sourceColumn: TRIMESTRE_COMPLETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_ANO_ATUAL
+		dataType: string
+		lineageTag: 24a1eb31-0f07-4443-ad62-b9881a801a14
+		summarizeBy: none
+		sourceColumn: MES_ANO_ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_calendario = m
+		mode: import
+		queryGroup: Calendar
+		source =
+				let
+				    DataInicio = MinData,
+				    DataFim = Date.EndOfYear(MaxData),
+				    DataAtual = DateTime.Date(DateTime.LocalNow()),
+				    QtdDias = Duration.Days(Duration.From(DataFim - DataInicio)) + 1,
+				    Fonte = List.Dates(DataInicio, QtdDias, #duration(1, 0, 0, 0)),
+				    CriaTabela = Table.FromList(Fonte, Splitter.SplitByNothing(), type table [DATA = date]),
+				    #"Added DataID" = Table.AddColumn(CriaTabela, "DATA_ID", each Date.ToText([DATA], "yyyyMMdd")),
+				    #"Changed DataID Type" = Table.TransformColumnTypes(#"Added DataID", {{"DATA_ID", Int64.Type}}),
+				    InsereAno = Table.AddColumn(#"Changed DataID Type", "ANO", each Date.Year([DATA]), type number),
+				    InsereTrimestre = Table.AddColumn(InsereAno, "TRIMESTRE", each Date.QuarterOfYear([DATA]), type number),
+				    InsereMesNo = Table.AddColumn(InsereTrimestre, "MES_NO", each Date.Month([DATA]), type number),
+				    InsereDia = Table.AddColumn(InsereMesNo, "DIA", each Date.Day([DATA]), type number),
+				    InsereAnoMesDia = Table.AddColumn(InsereDia, "ANO_MES_DIA", each [ANO] * 10000 + [MES_NO] * 100 + [DIA], type number),
+				    InsereMes = Table.AddColumn(InsereAnoMesDia, "MES", each Date.ToText([DATA], "MMMM"), type text),
+				    InsereMesAno = Table.AddColumn(InsereMes, "MES_ANO", each (try(Text.Range([MES], 0, 3)) otherwise [MES]) & "/" & Number.ToText([ANO]), type text),
+				    InsereProximoMesAno = Table.AddColumn(InsereMesAno, "PROXIMO_MES_ANO", each Date.ToText(Date.AddMonths([DATA], 1), "MMM/yyyy"), type text),
+				    InsereProximoAno = Table.AddColumn(InsereProximoMesAno, "PROXIMO_ANO", each Date.Year(Date.AddMonths([DATA], 1)), Int64.Type),
+				    InsereProximoAnoMes = Table.AddColumn(InsereProximoAno, "PROXIMO_ANO_MES", each Date.Year(Date.AddMonths([DATA], 1)) * 100 + Date.Month(Date.AddMonths([DATA], 1)), Int64.Type),
+				    InsereTrimestreAno = Table.AddColumn(InsereProximoAnoMes, "TRIMESTRE_ANO", each "T" & Number.ToText([TRIMESTRE]) & "/" & Number.ToText([ANO]), type text),
+				    InsereDiaSemana = Table.AddColumn(InsereTrimestreAno, "DIA_DA_SEMANA", each Date.DayOfWeek([DATA], Day.Sunday), Int64.Type),
+				    InsereNomeDia = Table.AddColumn(InsereDiaSemana, "NOME_DO_DIA", each Date.ToText([DATA], "dddd"), type text),
+				    InsereSemanaDoAno = Table.AddColumn(InsereNomeDia, "SEMANA_DO_ANO", each Date.WeekOfYear([DATA], Day.Sunday), type number),
+				    InsereSemanaAno = Table.AddColumn(InsereSemanaDoAno, "SEMANA_ANO", each "S" & Text.From([SEMANA_DO_ANO]) & "/" & Text.From([ANO]), type text),
+				    InsereSemanaPrimeiroDia = Table.AddColumn(InsereSemanaAno, "SEMANA_PRIMEIRO_DIA", each Text.Combine({[SEMANA_ANO], " ", Date.ToText((Date.StartOfWeek([DATA], Day.Sunday) as date), "dd/MMM")}), type text),
+				    InsereAnoSemana = Table.AddColumn(InsereSemanaPrimeiroDia, "ANO_SEMANA", each [ANO] * 100 + [SEMANA_DO_ANO], type number),
+				    InsereAnoMes = Table.AddColumn(InsereAnoSemana, "ANO_MES", each [ANO] * 100 + [MES_NO], Int64.Type),
+				    InsereAnoTrimestre = Table.AddColumn(InsereAnoMes, "ANO_TRIMESTRE", each [ANO] * 100 + [TRIMESTRE], type number),
+				    InsereFlagFuturo = Table.AddColumn(InsereAnoTrimestre, "FUTURO", each not ([DATA] <= Date.From(DataAtual)), type logical),
+				    InsereOffsetDia = Table.AddColumn(InsereFlagFuturo, "OFFSET_DIA", each Number.From([DATA] - DataAtual), type number),
+				    InsereOffsetSemana = Table.AddColumn(InsereOffsetDia, "OFFSET_SEMANA", each (Number.From(Date.StartOfWeek([DATA], Day.Sunday)) - Number.From(Date.StartOfWeek(DateTime.LocalNow(), Day.Sunday))) / 7, type number),
+				    InsereOffsetMes = Table.AddColumn(InsereOffsetSemana, "OFFSET_MES", each ((12 * Date.Year([DATA])) + Date.Month([DATA])) - ((12 * Date.Year(Date.From(DataAtual))) + Date.Month(Date.From(DataAtual))), type number),
+				    InsereOffsetTrimestre = Table.AddColumn(InsereOffsetMes, "OFFSET_TRIMESTRE", each ((4 * Date.Year([DATA])) + Date.QuarterOfYear([DATA])) - ((4 * Date.Year(Date.From(DataAtual))) + Date.QuarterOfYear(Date.From(DataAtual))), type number),
+				    InsereOffsetAno = Table.AddColumn(InsereOffsetTrimestre, "OFFSET_ANO", each Date.Year([DATA]) - Date.Year(Date.From(DataAtual)), type number),
+				    IdentificaDiaAtual = Table.Buffer(Table.SelectRows(InsereOffsetAno, each ([DATA] = DataAtual))),
+				    InsereSemanaCompleta = Table.AddColumn(InsereOffsetAno, "SEMANA_COMPLETA", each Date.EndOfWeek([DATA], Day.Sunday) < Date.From(Date.EndOfWeek(DataAtual, Day.Sunday)), type logical),
+				    InsereMesCompleto = Table.AddColumn(InsereSemanaCompleta, "MES_COMPLETO", each Date.EndOfMonth([DATA]) < Date.From(Date.EndOfMonth(DataAtual)), type logical),
+				    InsereTrimestreCompleto = Table.AddColumn(InsereMesCompleto, "TRIMESTRE_COMPLETO", each Date.EndOfQuarter([DATA]) < Date.From(Date.EndOfQuarter(DataAtual)), type logical),
+				    InsereMesAnoAtual = Table.AddColumn(InsereTrimestreCompleto, "MES_ANO_ATUAL", each if [ANO_MES] = IdentificaDiaAtual[ANO_MES]{0} then "Mês Atual" else [MES_ANO], type text),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(InsereMesAnoAtual, {
+				        {"DATA",               type date},
+				        {"DATA_ID",            Int64.Type},
+				        {"ANO",                Int64.Type},
+				        {"TRIMESTRE",          Int64.Type},
+				        {"MES_NO",             Int64.Type},
+				        {"DIA",                Int64.Type},
+				        {"ANO_MES_DIA",        Int64.Type},
+				        {"MES",                type text},
+				        {"MES_ANO",            type text},
+				        {"PROXIMO_MES_ANO",    type text},
+				        {"PROXIMO_ANO",        Int64.Type},
+				        {"PROXIMO_ANO_MES",    Int64.Type},
+				        {"TRIMESTRE_ANO",      type text},
+				        {"DIA_DA_SEMANA",      Int64.Type},
+				        {"NOME_DO_DIA",        type text},
+				        {"SEMANA_DO_ANO",      Int64.Type},
+				        {"SEMANA_ANO",         type text},
+				        {"SEMANA_PRIMEIRO_DIA",type text},
+				        {"ANO_SEMANA",         Int64.Type},
+				        {"ANO_MES",            Int64.Type},
+				        {"ANO_TRIMESTRE",      Int64.Type},
+				        {"FUTURO",             type logical},
+				        {"OFFSET_DIA",         Int64.Type},
+				        {"OFFSET_SEMANA",      Int64.Type},
+				        {"OFFSET_MES",         Int64.Type},
+				        {"OFFSET_TRIMESTRE",   Int64.Type},
+				        {"OFFSET_ANO",         Int64.Type},
+				        {"SEMANA_COMPLETA",    type logical},
+				        {"MES_COMPLETO",       type logical},
+				        {"TRIMESTRE_COMPLETO", type logical},
+				        {"MES_ANO_ATUAL",      type text}
+				    })
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

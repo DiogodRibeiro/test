@@ -1,0 +1,509 @@
+table Medidas
+	lineageTag: e08312cb-c3fa-40e5-8531-c6be5cbc4ecf
+
+	measure cor_flecha_bh =
+			
+			IF(
+			    [diferenca_horas_extras_bh] > 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: 00 - Ux
+		lineageTag: f22e7ab0-6b9c-47fd-bef7-c582a4debca5
+
+	measure soma_he = SUM(f_horas_extras_pagas[MES_HORA])
+		displayFolder: 03 - Horas Extras Pagas
+		lineageTag: 8d36331c-cf02-417e-b465-06b4ca621009
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_participantes_dist = ```
+			
+			DISTINCTCOUNT(f_treinamentos[NOME])
+			
+			```
+		formatString: 0
+		displayFolder: 04 - Treinamentos
+		lineageTag: 16989f3d-3931-4a26-8a8d-bc3ff8fdaa37
+
+	measure contagem_terceiros = COUNTROWS(f_terceiros)
+		formatString: 0
+		displayFolder: 05 - Terceiros
+		lineageTag: 495d6cd5-cebb-47f3-a732-f3e86be050bc
+
+	measure abaixo_de_10h = ```
+			
+			CALCULATE(
+			    COUNTROWS('TabelaBancodeHorasporFuncionário'),
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[Faixa] ="Farol Verde"
+			    )
+			)
+			 
+			```
+		formatString: 0
+		displayFolder: 02 - Banco de Horas
+		lineageTag: a41c048d-acc7-4c46-8c33-948277a319ca
+
+	measure abaixo_de_25h = ```
+			
+			CALCULATE(
+			    COUNTROWS('TabelaBancodeHorasporFuncionário'),
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[Faixa] ="Farol Amarelo"
+			    )
+			)
+			 
+			```
+		formatString: 0
+		displayFolder: 02 - Banco de Horas
+		lineageTag: ecc5e82a-5c62-4ca7-8328-8841fee369cd
+
+	measure contagem_padrao_categoria_funcional = COUNT(d_headcount[Padrao_Categoria_Funcional])
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 4429680c-444d-4330-9b61-a74b7cb9dcf7
+
+	measure contagem_sexo = COUNT(d_headcount[SEXO])
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 6f0c8f1d-5925-4ca3-aab0-456c8ed93605
+
+	measure contagem_situacao_empregado = COUNT(d_headcount[SITUACAO_EMPREGADO])
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: ac4ba404-8641-420d-bce9-eec8c0289f95
+
+	measure acima_de_25h = ```
+			
+			CALCULATE(
+			    COUNTROWS('TabelaBancodeHorasporFuncionário'),
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[Faixa] ="Farol Vermelho"
+			    )
+			)
+			 
+			```
+		formatString: 0
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 9863a928-2d5a-401d-b6d1-acf3b3583be0
+
+	measure soma_horas_acima_32 =
+			
+			
+			SUMX(
+			    FILTER(
+			        'TabelaBancodeHorasporFuncionário',
+			        'TabelaBancodeHorasporFuncionário'[SaldoHoras] > 32
+			    ),
+			    'TabelaBancodeHorasporFuncionário'[SaldoHoras] - 32
+			)
+		displayFolder: 02 - Banco de Horas
+		lineageTag: c048fa1b-499e-43d9-88e2-86461b73ab53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure empregados_ativos = CALCULATE(COUNTROWS(d_headcount), d_headcount[SITUACAO_EMPREGADO] = "Ativo")
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 495d2aa0-1418-4d2b-9c11-e31838f8b88e
+
+	measure diferenca_horas_extras_bh = ```
+			
+			VAR __ultima_data = MAX(f_banco_de_horas[DATA_GESTAO])
+			VAR __data_anterior =
+			    CALCULATE(
+			        MAX(f_banco_de_horas[DATA_GESTAO]),
+			        FILTER(
+			            f_banco_de_horas,
+			            f_banco_de_horas[DATA_GESTAO] < __ultima_data
+			        )
+			    )
+			VAR __horas_ultima_data =
+			    CALCULATE(
+			        [total_horas_extras_bh],
+			        f_banco_de_horas[DATA_GESTAO] = __ultima_data
+			    )
+			VAR __horas_data_anterior =
+			    CALCULATE(
+			        [total_horas_extras_bh],
+			        f_banco_de_horas[DATA_GESTAO] = __data_anterior
+			    )
+			RETURN
+			__horas_ultima_data - __horas_data_anterior
+			
+			```
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 05411cb8-cf80-4107-aec4-90f0b83e7c7d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure indicador_flecha_mensal_bh =
+			
+			IF(
+			    [diferenca_mes_anterior_bh] > 0,
+			    "🔴",
+			    "🟢"
+			)
+		displayFolder: 00 - Ux
+		lineageTag: f17a22af-f5fb-48d3-82b5-628099634eaf
+
+	measure indicador_flecha_semanal_bh =
+			
+			IF(
+			    [diferenca_horas_extras_bh] > 0,
+			    "🔴",
+			    "🟢"
+			)
+		displayFolder: 00 - Ux
+		lineageTag: 1be73255-cb14-4c0f-b2bf-be35602f03f1
+
+	measure texto_com_flecha_mensal_bh = [indicador_flecha_mensal_bh] & " " & FORMAT([diferenca_mes_anterior_bh], "0.00")
+		displayFolder: 00 - Ux
+		lineageTag: 27bf7e80-9441-42c9-85e6-d55c7a06e3a3
+
+	measure texto_com_flecha_semanal_bh = [indicador_flecha_semanal_bh] & " " & FORMAT([diferenca_horas_extras_bh], "0.00")
+		displayFolder: 00 - Ux
+		lineageTag: 2e23c15b-920b-4641-a3f2-b01ed88e27d2
+
+	measure total_horas_extras_bh = SUM(f_banco_de_horas[QUANTIDADE])
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 376837a3-ba2d-4910-8077-546117791a1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ultima_mes_bh = MAX(f_banco_de_horas[MES])
+		formatString: 0
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 4ddc1e9d-3714-4bd9-b018-402f25cbc954
+
+	measure status_horas_extras_mes_bh =
+			
+			IF(
+			    [diferenca_horas_extras_ultima_atualizacao] > 0,
+			    "Positivo",
+			    "Negativo"
+			)
+		displayFolder: 00 - Ux
+		lineageTag: fe725093-f723-4232-bde9-762fe5dbbf41
+
+	measure status_horas_extras_bh =
+			
+			IF(
+			    [diferenca_horas_extras_bh] > 0,
+			    "Positivo",
+			    "Negativo"
+			)
+		displayFolder: 00 - Ux
+		lineageTag: 7e00aa9c-70d9-4fac-99d5-a00dce731569
+
+	measure saldo_horas_ultima_data_bh =
+			
+			VAR __data_mais_recente = MAX(f_banco_de_horas[DATA_GESTAO])
+			VAR __saldo =
+			    CALCULATE(
+			        SUMX(
+			            f_banco_de_horas,
+			            IF(
+			                CONTAINSSTRING(f_banco_de_horas[DESCRICAO_VERBA], "SD Atual Débito"),
+			                -f_banco_de_horas[QUANTIDADE],
+			                f_banco_de_horas[QUANTIDADE]
+			            )
+			        ),
+			        f_banco_de_horas[DATA_GESTAO] = __data_mais_recente
+			    )
+			RETURN
+			    IF(ISBLANK(__saldo), 0, __saldo)
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 3312bd7c-3b04-4c34-abc1-6b7b98844b45
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure mes_anterior_bh = ```
+			
+			VAR __ultimo_ano_mes = MAX(d_calendario[ANO_MES])
+			VAR __ultimo_mes = MOD(__ultimo_ano_mes, 100)
+			VAR __ultimo_ano = DIVIDE(__ultimo_ano_mes - __ultimo_mes, 100)
+			RETURN IF(__ultimo_mes = 1, (__ultimo_ano - 1) * 100 + 12, __ultimo_ano * 100 + (__ultimo_mes - 1))
+			
+			```
+		formatString: 0
+		displayFolder: 02 - Banco de Horas
+		lineageTag: e6e59495-166c-4d6d-8c66-7e637b00d4cf
+
+	measure diferenca_horas_extras_ultima_atualizacao = ```
+			
+			VAR __ultima_data = MAX(f_banco_de_horas[DATA_GESTAO])
+			VAR __data_anterior =
+			    CALCULATE(
+			        MAX(f_banco_de_horas[DATA_GESTAO]),
+			        FILTER(
+			            f_banco_de_horas,
+			            f_banco_de_horas[DATA_GESTAO] < __ultima_data
+			        )
+			    )
+			VAR __horas_ultima_data =
+			    CALCULATE(
+			        [total_horas_extras_bh],
+			        f_banco_de_horas[DATA_GESTAO] = __ultima_data
+			    )
+			VAR __horas_data_anterior =
+			    CALCULATE(
+			        [total_horas_extras_bh],
+			        f_banco_de_horas[DATA_GESTAO] = __data_anterior
+			    )
+			RETURN
+			__horas_ultima_data - __horas_data_anterior
+			
+			```
+		displayFolder: 02 - Banco de Horas
+		lineageTag: df6394fb-c25f-47b3-9a66-8f651484543a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure desligamento_ytd =
+			
+			TOTALYTD(
+			    SUM(f_turn_over[DESLIGAMENTO]),
+			    f_turn_over[MES]
+			)
+		formatString: 0
+		displayFolder: 08 - Turn Over
+		lineageTag: eabd2fb5-2f25-4682-a09f-de01d8ee1d95
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "YearToDate"
+				}
+
+		changedProperty = FormatString
+
+	measure cota_pcd = 13
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 8a909e8f-2ed3-4dbd-8303-75b0b7791f19
+
+	measure cota_aprendiz = 10
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 8cfd15e3-be3e-4c47-ab1b-9a65c34dab70
+
+	measure admissao_ytd =
+			
+			TOTALYTD(
+			    SUM(f_turn_over[ADMISSAO]),
+			    f_turn_over[MES]
+			)
+		formatString: 0
+		displayFolder: 08 - Turn Over
+		lineageTag: 6f93c005-d038-4951-a542-7b929f5ed44c
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "YearToDate"
+				}
+
+		changedProperty = FormatString
+
+	measure quantidade_vagas_em_aberto = COUNTROWS(f_vagas_em_aberto)
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: f040a9e8-4600-4c2b-801d-e91d3ada2729
+
+	measure headcount_contagem_ativo =
+			
+			CALCULATE(
+			    COUNTROWS(d_headcount),
+			    SEARCH("Classe", d_headcount[CATEGORIA_FUNCIONAL], 1, 0) > 0
+			        || SEARCH("Horista", d_headcount[CATEGORIA_FUNCIONAL], 1, 0) > 0
+			        || SEARCH("Mensalista", d_headcount[CATEGORIA_FUNCIONAL], 1, 0) > 0,
+			    d_headcount[SITUACAO_EMPREGADO] = "ATIVO"
+			        || SEARCH("Férias", d_headcount[SITUACAO_EMPREGADO], 1, 0) > 0
+			)
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 4bfbf8eb-2037-4ecd-b453-ceeba73f138b
+
+	measure headcount_contagem_afastamento =
+			
+			CALCULATE(
+			    COUNTROWS(d_headcount),
+			    SEARCH("Auxilio", d_headcount[SITUACAO_EMPREGADO], 1, 0) > 0
+			)
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 0e4c757d-a1bc-4193-8e01-afbd240d68d8
+
+	measure headcount_contagem_licenca_maternidade =
+			
+			CALCULATE(
+			    COUNTROWS(d_headcount),
+			    SEARCH("Licença", d_headcount[SITUACAO_EMPREGADO], 1, 0) > 0
+			)
+		formatString: 0
+		displayFolder: 01 - Head Count
+		lineageTag: 4fcbaf1a-f59b-48c1-943f-5af15faa1f46
+
+	measure contagem_detalhamento_pcd =
+			
+			COUNTROWS(f_pcd)
+		formatString: 0
+		displayFolder: 06 - PCD
+		lineageTag: cab89d11-b303-4bd9-a8d1-d18b2f5a3493
+
+	measure contagem_faixa_idade = ```
+			
+			
+			VAR _Idade = DATEDIFF(SELECTEDVALUE(d_headcount[DATA_NASCIMENTO]), TODAY(), YEAR)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _Idade >= 18 && _Idade <= 25, "18-25 anos",
+			        _Idade >= 26 && _Idade <= 35, "26-35 anos",
+			        _Idade >= 36 && _Idade <= 45, "36-45 anos",
+			        _Idade >= 46 && _Idade <= 55, "46-55 anos",
+			        _Idade >= 56,                 ">56 anos",
+			        "Outros"
+			    )
+			
+			
+			```
+		displayFolder: 01 - Head Count
+		lineageTag: 4afdfc28-2130-414c-905c-a2e0eaf6152c
+
+	measure total_banco_horas_por_area =
+			
+			VAR DataMaisRecente =
+			    CALCULATE(
+			        MAX(f_banco_de_horas[DATA_GESTAO]),
+			        ALL(f_banco_de_horas)
+			    )
+			RETURN
+			CALCULATE(
+			    SUMX(
+			        f_banco_de_horas,
+			        IF(
+			            CONTAINSSTRING(f_banco_de_horas[DESCRICAO_VERBA], "SD Atual Débito"),
+			            -f_banco_de_horas[QUANTIDADE],
+			            f_banco_de_horas[QUANTIDADE]
+			        )
+			    ),
+			    f_banco_de_horas[DATA_GESTAO] = DataMaisRecente,
+			    f_banco_de_horas[DESCRICAO_VERBA] IN {
+			        "SD Atual Banco 100%",
+			        "SD Atual Banco 50%",
+			        "SD Atual Banco 70%"
+			    }
+			)
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 90b424f4-2f05-443a-a637-747ae62c132e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_saldo_horas =
+			
+			SUM('TabelaBancodeHorasporFuncionário'[SaldoHoras])
+		formatString: 0.0
+		displayFolder: 02 - Banco de Horas
+		lineageTag: fad8be20-c82e-4dae-a131-98137686e93b
+
+	measure soma_quantidade_banco_horas =
+			
+			
+			SUM(f_banco_de_horas[QUANTIDADE])
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 55caedb7-a41f-4672-923e-4bed8c09a51c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure bi_unico_hora_extra_paga =
+			
+			MAX('f_horas_extras_pagas'[BI_VALOR])
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 03 - Horas Extras Pagas
+		lineageTag: ac7bfc65-9e87-41d7-b1fd-35df75e33647
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure valor_ajustado_banco_de_horas =
+			
+			SUMX(
+			    f_banco_de_horas,
+			    IF(
+			        CONTAINSSTRING(f_banco_de_horas[DESCRICAO_VERBA], "SD Atual Débito"),
+			        - f_banco_de_horas[QUANTIDADE],
+			        f_banco_de_horas[QUANTIDADE]
+			    )
+			)
+		displayFolder: 02 - Banco de Horas
+		lineageTag: 570ea58c-1eb7-4b72-87ba-61a2a167aecb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure debito_saldo_horas_ultima_data_bh =
+			
+			VAR __data_mais_recente =
+			    CALCULATE(
+			        MAX(f_banco_de_horas[DATA_GESTAO]),
+			        ALL(f_banco_de_horas)
+			    )
+			VAR __saldo =
+			    CALCULATE(
+			        SUMX(
+			            f_banco_de_horas,
+			            IF(
+			                CONTAINSSTRING(f_banco_de_horas[DESCRICAO_VERBA], "SD Atual Débito"),
+			                -f_banco_de_horas[QUANTIDADE],
+			                f_banco_de_horas[QUANTIDADE]
+			            )
+			        ),
+			        f_banco_de_horas[DATA_GESTAO] = __data_mais_recente,
+			        f_banco_de_horas[DESCRICAO_VERBA] = "SD Atual Débito"
+			    )
+			RETURN
+			    IF(ISBLANK(__saldo), 0, __saldo)
+		displayFolder: 02 - Banco de Horas
+		lineageTag: d7b511c7-c693-497a-9491-e726ffddb22b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure tempo_decimal =
+			
+			SUMX(
+			    f_treinamentos,
+			    f_treinamentos[HORAS] + (f_treinamentos[MINUTOS] / 60)
+			)
+		formatString: 0
+		displayFolder: 04 - Treinamentos
+		lineageTag: 504220bd-6c6b-4d13-b935-00d84cbc4602
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 060f2c27-8c1d-4e39-b4dd-63b71a0b7314
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		queryGroup: Measure
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Column1"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
